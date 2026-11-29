@@ -1,3 +1,3 @@
 export default function Loading() {
-  return <main className="loading-page" aria-busy="true" aria-live="polite"><div><span className="loading-pulse" /><h1>Getting things ready</h1><p>Your SmartCare page is loading.</p></div></main>;
+  return <main className="loading-page [min-height:60vh] [display:grid] [place-items:center] [padding:60px_20px] [text-align:center] [background:#f5f8f6] max-[760px]:[min-height:56vh] max-[760px]:[padding:42px_20px] [&_>_div]:[max-width:520px] [&_h1]:[margin:12px_0] [&_h1]:[color:#20443d] [&_h1]:[font-size:30px] [&_h1]:[letter-spacing:-1px] [&_p]:[color:#71857f] [&_p]:[font-size:13px] [&_p]:[line-height:1.7] max-[760px]:[&_h1]:[font-size:25px]" aria-busy="true" aria-live="polite"><div><span className="loading-pulse [width:38px] [height:38px] [margin:0_auto_18px] [border:3px_solid_#d9ebe4] [border-top-color:#168f83] [border-radius:50%]" /><h1>Getting things ready</h1><p>Your SmartCare page is loading.</p></div></main>;
 }
