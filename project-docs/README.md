@@ -1,8 +1,8 @@
 # SmartCare Project Documentation
 
-এই ফাইলগুলো মূল `SmartCare_Detailed_Requirements_and_Roadmap.md` থেকে বিষয় অনুযায়ী ভাগ করা হয়েছে। মূল ফাইলটি অপরিবর্তিত রাখা হয়েছে।
+এই ফাইলগুলো মূল `SmartCare_Detailed_Requirements_and_Roadmap.md` থেকে বিষয় অনুযায়ী ভাগ করা হয়েছে। মূল roadmap অপরিবর্তিত আছে।
 
-ছোট ছোট delivery milestone ধরে কাজ করতে [৩০টি Development Phase](phases/README.md) দিয়ে শুরু করো।
+কাজের ধাপ ও acceptance criteria দেখতে [Development Phases & Checklists](06-development-phases-and-checklists.md) দিয়ে শুরু করো।
 
 - [Project Overview & User Roles](01-project-overview-and-roles.md)
 - [Feature Requirements](02-feature-requirements.md)

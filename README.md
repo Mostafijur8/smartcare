@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SmartCare
 
-## Getting Started
+SmartCare is a hospital website and hospital-management-system project. The current milestone is the responsive frontend foundation, built with sample content and UI-only form flows.
 
-First, run the development server:
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Current frontend
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Public pages: home, about, doctors and doctor details, departments and department details, services, appointment request, contact, FAQ, privacy policy, and terms.
+- Static doctor search by name, specialty, and department.
+- Responsive dashboard shell and sample overview screens for Admin, Doctor, Patient, Receptionist, Pharmacist, and Laboratory roles.
+- Login, registration, password recovery, and email verification screens are visual demos.
+- Form submissions show local demo feedback; there is no live authentication, appointment API, email delivery, or persistence yet.
 
-## Learn More
+Do not enter real patient, health, financial, or account information. Doctor profiles, fees, contact details, metrics, and service content are sample project data.
 
-To learn more about Next.js, take a look at the following resources:
+## Technology
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Next.js 16 App Router, React, TypeScript
+- Tailwind CSS 4 and project-native reusable UI primitives
+- lucide-react icons
+- Existing form, data-fetching, chart, and utility libraries are listed in `package.json`; add integrations only as their project phase begins.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project documentation
 
-## Deploy on Vercel
+- [Documentation index](project-docs/README.md)
+- [Development phases and checklists](project-docs/06-development-phases-and-checklists.md)
+- [Feature requirements](project-docs/02-feature-requirements.md)
+- [Technology and project structure](project-docs/05-ui-technology-and-structure.md)
+- [Detailed original roadmap](SmartCare_Detailed_Requirements_and_Roadmap.md)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Source layout
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `src/app/(public)` — public website routes
+- `src/app/(auth)` — authentication UI routes
+- `src/app/dashboard` — role dashboards
+- `src/components` — shared layout, public, dashboard, auth, and UI components
+- `src/data/public-content.ts` — sample public directory and page content
+
+The detailed roadmap describes future backend, database, authorization, and operational workflows. Those features are not active in this frontend-only milestone.

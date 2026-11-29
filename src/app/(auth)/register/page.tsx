@@ -1,3 +1,4 @@
-﻿export default function Page() {
-  return <main><h1>register</h1></main>
-}
+import type { Metadata } from "next";
+import { AuthForm } from "@/components/auth/AuthForm";
+export const metadata: Metadata = { title: "Create account" };
+export default function RegisterPage() { return <AuthForm mode="register" />; }

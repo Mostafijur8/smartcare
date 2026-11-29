@@ -1,3 +1,2 @@
-﻿export default function Page() {
-  return <main><h1>receptionist</h1></main>
-}
+import { DashboardHome } from "@/components/dashboard/DashboardHome";
+export default function ReceptionistDashboardPage() { return <DashboardHome role="receptionist" />; }

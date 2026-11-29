@@ -1,3 +1,4 @@
-﻿export default function Page() {
-  return <main><h1>reset password</h1></main>
-}
+import type { Metadata } from "next";
+import { AuthForm } from "@/components/auth/AuthForm";
+export const metadata: Metadata = { title: "Reset password" };
+export default function ResetPasswordPage() { return <AuthForm mode="reset" />; }

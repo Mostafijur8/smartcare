@@ -1,3 +1,2 @@
-﻿export default function Page() {
-  return <main><h1>pharmacist</h1></main>
-}
+import { DashboardHome } from "@/components/dashboard/DashboardHome";
+export default function PharmacistDashboardPage() { return <DashboardHome role="pharmacist" />; }

@@ -1,3 +1,6 @@
-﻿export default function Page() {
-  return <main><h1></h1></main>
+import type { ReactNode } from "react";
+import { DashboardShell } from "@/components/dashboard/DashboardShell";
+
+export default function DashboardLayout({ children }: { children: ReactNode }) {
+  return <DashboardShell>{children}</DashboardShell>;
 }
