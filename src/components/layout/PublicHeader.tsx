@@ -1,0 +1,35 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { ArrowUpRight, HeartPulse, Menu, X } from "lucide-react";
+
+const links = [
+  ["Our doctors", "/doctors"],
+  ["Departments", "/departments"],
+  ["Services", "/services"],
+  ["About us", "/about"],
+] as const;
+
+export function PublicHeader() {
+  const [open, setOpen] = useState(false);
+  return (
+    <header className="public-header">
+      <div className="header-inner">
+        <Link className="brand" href="/" aria-label="SmartCare home">
+          <span className="brand-mark"><HeartPulse size={21} strokeWidth={2.5} /></span>
+          <span>smart<span>care</span><small>HEALTH, WITH HEART</small></span>
+        </Link>
+        <nav className={`main-nav ${open ? "is-open" : ""}`} aria-label="Main navigation">
+          {links.map(([label, href]) => <Link key={href} href={href} onClick={() => setOpen(false)}>{label}</Link>)}
+          <Link className="mobile-cta" href="/appointment">Book a visit <ArrowUpRight size={16} /></Link>
+        </nav>
+        <div className="header-actions">
+          <Link className="login-link" href="/login">Log in</Link>
+          <Link className="button button-dark header-cta" href="/appointment">Book a visit <ArrowUpRight size={16} /></Link>
+          <button className="menu-toggle" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
+        </div>
+      </div>
+    </header>
+  );
+}
