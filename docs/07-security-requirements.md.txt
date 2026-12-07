@@ -1,0 +1,430 @@
+# SmartCare Hospital Management System
+## Security Requirements Document
+
+**Project Name:** SmartCare  
+**Tagline:** Smarter Care, Healthier Life.  
+**Document:** Security Requirements  
+**Version:** 1.0
+
+---
+
+## 1. Introduction
+
+This document defines the security requirements for the SmartCare Hospital Management System.
+
+The system handles sensitive information, including patient profiles, medical records, prescriptions, appointments, billing information, and user credentials.
+
+The primary goal is to protect the confidentiality, integrity, and availability of system data.
+
+Security must be considered during frontend development, backend development, database design, deployment, and maintenance.
+
+## 2. Security Objectives
+
+The system should maintain the following security objectives:
+
+- Confidentiality: Only authorized users can access protected information.
+- Integrity: Unauthorized users must not be able to modify or delete records.
+- Availability: The system should remain accessible to authorized users.
+- Authentication: Verify the identity of users.
+- Authorization: Control what authenticated users can do.
+- Accountability: Maintain records of important system activities.
+
+## 3. Authentication
+
+Authentication verifies the identity of a user before allowing access to protected resources.
+
+### 3.1 JWT Authentication
+
+SmartCare will use JSON Web Token (JWT) for authentication.
+
+Authentication workflow:
+
+1. User submits login credentials.
+2. Backend validates the credentials.
+3. Backend verifies the password using bcrypt.
+4. Backend generates a JWT after successful authentication.
+5. Client uses the authentication mechanism to access protected resources.
+6. Backend verifies the token before processing protected requests.
+
+### 3.2 JWT Requirements
+
+- Use a strong secret key.
+- Store secrets in environment variables.
+- Configure token expiration.
+- Reject invalid or expired tokens.
+- Do not expose JWT secrets to the frontend.
+- Do not store sensitive personal information inside JWT payloads.
+
+Example environment variable:
+
+```env
+JWT_SECRET=your-strong-secret
+JWT_EXPIRES_IN=7d
+```
+
+The example secret must be replaced with a strong, unique production secret.
+
+### 3.3 Password Security
+
+Passwords must never be stored as plain text.
+
+Use bcrypt for password hashing.
+
+Requirements:
+
+- Hash passwords before saving them.
+- Verify passwords using bcrypt comparison.
+- Never return password hashes in API responses.
+- Enforce reasonable password strength requirements.
+- Avoid logging passwords.
+- Use a secure password reset process.
+
+## 4. Role-Based Access Control (RBAC)
+
+Role-Based Access Control determines which resources and actions a user can access.
+
+SmartCare will support the following roles:
+
+| Role | Access |
+|---|---|
+| Admin | Authorized system-wide management |
+| Doctor | Assigned patients, appointments, medical records |
+| Patient | Own profile, appointments, permitted medical records |
+| Receptionist | Patient registration and appointment operations |
+| Pharmacist | Medicine inventory and authorized prescription workflows |
+| Laboratory Staff | Assigned lab orders and result management |
+
+### 4.1 Authorization Requirements
+
+- Every protected API must verify authentication.
+- Every protected operation must verify user permissions.
+- Users must not access resources outside their authorization.
+- Patients must only access their own permitted records.
+- Doctors must access only records permitted by their assigned responsibilities.
+- Staff permissions must follow their assigned roles.
+- Only authorized administrators can assign privileged roles.
+
+### 4.2 Backend Authorization
+
+Authorization must be enforced on the backend.
+
+Hiding a button or menu item in the frontend is not sufficient security.
+
+Example:
+
+```ts
+router.get(
+  "/patients",
+  verifyToken,
+  authorizeRoles("admin", "receptionist"),
+  getPatients
+);
+```
+
+This is an illustrative Express.js route. The actual middleware names and permissions must match the implementation.
+
+## 5. Patient Data Protection
+
+Patient information is sensitive and requires strict access control.
+
+Security requirements:
+
+- Restrict access to patient records.
+- Prevent unauthorized access to medical history.
+- Protect prescription information.
+- Protect laboratory reports.
+- Avoid exposing patient data in public APIs.
+- Return only the information needed by the requesting user.
+- Verify resource ownership and assigned access.
+- Avoid sending sensitive information through insecure channels.
+
+Medical records and clinical decisions must remain under the responsibility of qualified healthcare professionals.
+
+## 6. API Security
+
+The backend API must implement appropriate security controls.
+
+### 6.1 Input Validation
+
+- Validate all incoming request data.
+- Reject invalid data.
+- Validate MongoDB ObjectIds.
+- Validate email and phone number formats.
+- Validate required fields.
+- Apply limits to text and numeric inputs.
+
+Recommended library:
+
+- Zod
+
+### 6.2 Rate Limiting
+
+Rate limiting should be applied to sensitive endpoints.
+
+Examples:
+
+- Login.
+- Registration.
+- Password reset.
+- OTP verification, if implemented.
+
+Recommended package:
+
+- express-rate-limit
+
+### 6.3 CORS Configuration
+
+Configure Cross-Origin Resource Sharing (CORS) to allow only approved frontend origins.
+
+Example:
+
+```ts
+app.use(
+  cors({
+    origin: process.env.CLIENT_ORIGIN,
+    credentials: true,
+  })
+);
+```
+
+The exact configuration must match the chosen authentication method and deployment environment.
+
+### 6.4 HTTP Security Headers
+
+Use secure HTTP headers to reduce common web security risks.
+
+Recommended package:
+
+- helmet
+
+### 6.5 Error Handling
+
+- Do not expose stack traces in production.
+- Do not expose database credentials.
+- Do not return internal implementation details.
+- Use consistent error responses.
+- Log technical details securely on the server.
+
+## 7. Database Security
+
+SmartCare will use MongoDB with Mongoose.
+
+Requirements:
+
+- Store database credentials in environment variables.
+- Use a strong database password.
+- Restrict database network access.
+- Use appropriate database user permissions.
+- Validate data before saving.
+- Avoid exposing internal database details.
+- Apply indexes where needed.
+- Protect sensitive collections from unauthorized access.
+
+MongoDB Atlas security settings should be configured before production deployment.
+
+## 8. File Upload Security
+
+If users can upload profile images, medical documents, prescriptions, or laboratory reports, file upload security must be implemented.
+
+Requirements:
+
+- Allow only approved file types.
+- Validate file extensions and actual file content.
+- Limit upload file sizes.
+- Generate safe file names.
+- Reject executable files.
+- Restrict access to private documents.
+- Avoid trusting client-provided file names.
+- Store sensitive files using private access controls where supported.
+
+Cloudinary or another file storage provider may be used if required.
+
+## 9. Payment Security
+
+If online payments are implemented, payment processing must follow secure practices.
+
+Requirements:
+
+- Use HTTPS.
+- Never store card security codes.
+- Never store raw payment card details.
+- Verify payment status on the backend.
+- Verify payment provider webhook signatures.
+- Prevent duplicate payment processing.
+- Store transaction references and payment status.
+- Do not trust payment success information sent only by the frontend.
+
+Stripe or another supported payment provider may be integrated depending on project requirements and regional availability.
+
+## 10. Environment Variable Security
+
+Sensitive configuration must be stored in environment variables.
+
+Example:
+
+```env
+PORT=5000
+NODE_ENV=development
+
+CLIENT_ORIGIN=http://localhost:3000
+
+MONGODB_URI=your-mongodb-connection-string
+
+JWT_SECRET=your-strong-secret
+JWT_EXPIRES_IN=7d
+```
+
+Security rules:
+
+- Never commit `.env` files to Git.
+- Add `.env` to `.gitignore`.
+- Maintain a safe `.env.example` without real secrets.
+- Never expose backend secrets through frontend environment variables.
+- Use different secrets for development and production.
+- Rotate credentials if they are exposed.
+
+## 11. HTTPS and Secure Communication
+
+All production communication containing authentication credentials or sensitive information must use HTTPS.
+
+Requirements:
+
+- Use HTTPS for the production frontend.
+- Use HTTPS for the production API.
+- Avoid transmitting passwords or tokens over plain HTTP.
+- Configure secure cookies if cookie-based authentication is selected.
+- Use appropriate cookie settings such as `HttpOnly`, `Secure`, and `SameSite`.
+
+If cookie-based authentication is used, evaluate CSRF protection. If bearer tokens are used, protect token storage and transmission appropriately.
+
+## 12. Audit Logging
+
+Important system activities should be recorded for accountability.
+
+Examples:
+
+- User login.
+- Failed login attempts.
+- Patient record creation.
+- Patient record updates.
+- Appointment creation and cancellation.
+- Prescription changes.
+- Payment status changes.
+- User role changes.
+- Sensitive record access where required.
+
+Audit log requirements:
+
+- Record the responsible user ID.
+- Record the action.
+- Record the affected resource.
+- Record the timestamp.
+- Protect logs from unauthorized modification.
+- Avoid storing passwords, tokens, or unnecessary sensitive data in logs.
+
+## 13. Frontend Security
+
+The frontend must follow secure development practices.
+
+Requirements:
+
+- Do not expose backend secrets.
+- Do not rely on frontend role checks alone.
+- Avoid unsafe HTML rendering.
+- Validate user input.
+- Handle authentication errors safely.
+- Protect sensitive pages with appropriate access checks.
+- Avoid storing sensitive patient data unnecessarily in browser storage.
+- Use secure communication with the backend.
+
+## 14. Backup and Recovery
+
+Database backups are necessary to protect important hospital information.
+
+Requirements:
+
+- Configure regular database backups.
+- Restrict backup access.
+- Protect backup files with appropriate security controls.
+- Define a backup retention policy.
+- Test database restoration.
+- Document recovery procedures.
+
+Backup frequency and retention should be decided according to hospital operational requirements.
+
+## 15. Security Testing
+
+Security testing should be performed before production deployment and periodically afterward.
+
+Testing areas:
+
+- Authentication testing.
+- Authorization testing.
+- Role permission testing.
+- Patient data ownership testing.
+- Input validation testing.
+- API rate-limit testing.
+- File upload testing.
+- CORS configuration testing.
+- Environment variable exposure testing.
+- Payment webhook verification testing.
+- Dependency vulnerability scanning.
+
+## 16. Security Incident Handling
+
+A security incident may include:
+
+- Unauthorized account access.
+- Exposed credentials.
+- Unauthorized patient data access.
+- Database compromise.
+- Malicious file upload.
+- Suspicious payment activity.
+
+Recommended response steps:
+
+1. Identify and investigate the incident.
+2. Restrict affected accounts or services.
+3. Revoke compromised credentials or tokens.
+4. Preserve relevant logs.
+5. Assess affected data and systems.
+6. Restore services safely.
+7. Document the incident.
+8. Apply corrective security measures.
+
+Any required notification or reporting must follow applicable laws and organizational policies.
+
+## 17. Security Acceptance Criteria
+
+Security implementation will be considered acceptable when:
+
+- Passwords are securely hashed.
+- JWT authentication works correctly.
+- Expired and invalid tokens are rejected.
+- Backend role-based authorization is enforced.
+- Patients cannot access other patients' restricted records.
+- Protected APIs validate permissions.
+- Input validation is implemented.
+- Sensitive environment variables are protected.
+- Production errors do not expose internal details.
+- File uploads follow security restrictions.
+- Payment webhooks are verified if payments are implemented.
+- Database backup and recovery procedures are documented.
+
+## 18. Future Security Improvements
+
+Possible future enhancements:
+
+- Multi-factor authentication.
+- Login activity monitoring.
+- Advanced audit log dashboard.
+- Automated security alerts.
+- Stronger session management.
+- Security monitoring and intrusion detection.
+- Regular external security assessments.
+
+---
+
+**Document Status:** Proposed Security Requirements  
+**Project:** SmartCare Hospital Management System  
+**Version:** 1.0

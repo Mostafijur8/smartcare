@@ -1,0 +1,452 @@
+# SmartCare Hospital Management System
+## Software Testing Plan
+
+**Project Name:** SmartCare  
+**Tagline:** Smarter Care, Healthier Life.  
+**Document:** Testing Plan  
+**Version:** 1.0
+
+---
+
+## 1. Introduction
+
+This document defines the software testing strategy for the SmartCare Hospital Management System.
+
+The purpose of testing is to verify that all system features work correctly, securely, and reliably.
+
+Testing will cover the frontend, backend APIs, database operations, authentication, authorization, and overall user experience.
+
+## 2. Testing Objectives
+
+The main testing objectives are:
+
+- Verify all functional requirements.
+- Identify and fix software defects.
+- Verify authentication and authorization.
+- Ensure patient information is protected.
+- Validate API responses.
+- Verify database operations.
+- Test responsive user interfaces.
+- Check application performance.
+- Ensure the system works across supported browsers and devices.
+
+## 3. Testing Scope
+
+### 3.1 In Scope
+
+The following modules will be tested:
+
+1. User Authentication
+2. User Management
+3. Patient Management
+4. Doctor Management
+5. Department Management
+6. Appointment Management
+7. Medical Records
+8. Prescription Management
+9. Admission and Discharge
+10. Billing and Payments
+11. Pharmacy Management
+12. Laboratory Management
+13. Notifications
+14. Reports and Analytics
+15. Role-Based Dashboards
+
+### 3.2 Out of Scope
+
+The following areas are outside the initial testing scope unless separately approved:
+
+- Independent medical diagnosis validation.
+- Medical device hardware testing.
+- External hospital systems not integrated with SmartCare.
+- Third-party payment provider internal systems.
+- Features not included in the approved project requirements.
+
+## 4. Testing Types
+
+### 4.1 Unit Testing
+
+Unit testing verifies individual functions and components independently.
+
+Examples:
+
+- Password validation.
+- JWT token validation.
+- Appointment date validation.
+- Patient form validation.
+- Invoice total calculation.
+- Medicine stock calculation.
+- Permission checking.
+
+Recommended tools:
+
+- Vitest
+- Jest
+
+### 4.2 Integration Testing
+
+Integration testing verifies whether multiple system components work together correctly.
+
+Examples:
+
+- Express API and MongoDB integration.
+- Login API and JWT generation.
+- Patient creation and database storage.
+- Appointment booking and doctor availability.
+- Prescription creation and pharmacy workflow.
+- Payment verification and invoice updates.
+
+### 4.3 API Testing
+
+API testing verifies backend endpoints and their responses.
+
+Recommended tools:
+
+- Postman
+- Supertest
+
+Test the following:
+
+- HTTP methods.
+- Request validation.
+- Response status codes.
+- Authentication.
+- Authorization.
+- Error handling.
+- Pagination.
+- Database operations.
+
+### 4.4 End-to-End (E2E) Testing
+
+E2E testing verifies complete user workflows from beginning to end.
+
+Examples:
+
+1. Patient registers an account.
+2. Patient logs in.
+3. Patient searches for a doctor.
+4. Patient books an appointment.
+5. Doctor views the appointment.
+6. Doctor updates the appointment status.
+7. Authorized doctor creates a medical record.
+
+Recommended tool:
+
+- Playwright
+
+### 4.5 UI Testing
+
+UI testing verifies that the frontend works correctly.
+
+Test areas:
+
+- Navigation.
+- Buttons.
+- Forms.
+- Tables.
+- Dialogs.
+- Dropdown menus.
+- Dashboard cards.
+- Charts.
+- Loading indicators.
+- Error messages.
+
+### 4.6 Security Testing
+
+Security testing verifies that the system protects user accounts and sensitive data.
+
+Test areas:
+
+- Password hashing.
+- JWT authentication.
+- Role-based access control.
+- Patient data ownership.
+- Unauthorized API access.
+- Input validation.
+- Rate limiting.
+- File upload restrictions.
+- Environment variable exposure.
+
+### 4.7 Performance Testing
+
+Performance testing evaluates how the application behaves under expected workloads.
+
+Test areas:
+
+- API response time.
+- Database query performance.
+- Dashboard loading time.
+- Large table handling.
+- Multiple concurrent users.
+- File upload performance.
+
+Recommended tools:
+
+- Apache JMeter
+- k6
+
+### 4.8 Responsive Testing
+
+Test the application on:
+
+- Mobile phones.
+- Tablets.
+- Desktop computers.
+- Different screen resolutions.
+
+Verify that important features remain usable on smaller screens.
+
+## 5. Testing Environment
+
+| Environment | Purpose |
+|---|---|
+| Local | Developer testing |
+| Development | Feature integration testing |
+| Staging | Pre-production testing |
+| Production | Final live environment |
+
+Recommended tools and technologies:
+
+| Tool | Purpose |
+|---|---|
+| Vitest | Unit testing |
+| Jest | Unit testing alternative |
+| Supertest | API testing |
+| Postman | Manual API testing |
+| Playwright | E2E testing |
+| Chrome DevTools | Browser debugging |
+| k6 | Performance testing |
+
+Use synthetic or anonymized test data. Do not use real patient information in ordinary development or testing environments without proper authorization and safeguards.
+
+## 6. Functional Test Cases
+
+### 6.1 Authentication Test Cases
+
+| Test ID | Test Scenario | Expected Result |
+|---|---|---|
+| AUTH-001 | Register with valid information | Account created |
+| AUTH-002 | Register with invalid email | Validation error |
+| AUTH-003 | Register with existing email | Duplicate account rejected |
+| AUTH-004 | Login with valid credentials | Login successful |
+| AUTH-005 | Login with incorrect password | Login rejected |
+| AUTH-006 | Access protected API without token | Unauthorized response |
+| AUTH-007 | Access protected API with expired token | Unauthorized response |
+| AUTH-008 | Logout | Authentication session invalidated according to implementation |
+
+### 6.2 Patient Management Test Cases
+
+| Test ID | Test Scenario | Expected Result |
+|---|---|---|
+| PAT-001 | Create patient with valid data | Patient created |
+| PAT-002 | Submit patient form with missing required fields | Validation error |
+| PAT-003 | Search patient by name | Matching results displayed |
+| PAT-004 | Update patient information | Information updated |
+| PAT-005 | Delete or deactivate patient | Authorized operation completed |
+| PAT-006 | Unauthorized user accesses restricted patient data | Access denied |
+
+### 6.3 Doctor Management Test Cases
+
+| Test ID | Test Scenario | Expected Result |
+|---|---|---|
+| DOC-001 | Create doctor profile | Doctor created |
+| DOC-002 | Update doctor profile | Profile updated |
+| DOC-003 | Search doctor by specialization | Matching doctors displayed |
+| DOC-004 | View doctor details | Authorized details displayed |
+| DOC-005 | Unauthorized user modifies doctor information | Access denied |
+
+### 6.4 Appointment Test Cases
+
+| Test ID | Test Scenario | Expected Result |
+|---|---|---|
+| APT-001 | Book appointment with valid information | Appointment created |
+| APT-002 | Book appointment without required information | Validation error |
+| APT-003 | Book an unavailable time slot | Booking rejected |
+| APT-004 | View upcoming appointments | Correct appointments displayed |
+| APT-005 | Cancel appointment | Status updated |
+| APT-006 | Unauthorized user modifies another user's appointment | Access denied |
+
+### 6.5 Medical Records Test Cases
+
+| Test ID | Test Scenario | Expected Result |
+|---|---|---|
+| MED-001 | Authorized doctor creates medical record | Record created |
+| MED-002 | Submit invalid medical record data | Validation error |
+| MED-003 | Authorized user views permitted medical record | Record displayed |
+| MED-004 | Unauthorized user accesses restricted record | Access denied |
+| MED-005 | Update medical record | Authorized update completed |
+
+### 6.6 Billing and Payment Test Cases
+
+| Test ID | Test Scenario | Expected Result |
+|---|---|---|
+| PAY-001 | Generate invoice | Invoice created |
+| PAY-002 | Calculate invoice total | Correct total calculated |
+| PAY-003 | Process successful payment | Payment status updated |
+| PAY-004 | Process failed payment | Failure status recorded |
+| PAY-005 | Receive duplicate payment notification | Duplicate processing prevented |
+| PAY-006 | Verify invalid payment webhook | Request rejected |
+
+Payment test cases apply when an online payment integration is implemented.
+
+### 6.7 Pharmacy Test Cases
+
+| Test ID | Test Scenario | Expected Result |
+|---|---|---|
+| PHA-001 | Add medicine | Medicine created |
+| PHA-002 | Update medicine stock | Stock updated |
+| PHA-003 | Search medicine | Matching medicines displayed |
+| PHA-004 | Check low-stock medicine | Low-stock warning displayed |
+| PHA-005 | Process medicine dispensing | Stock updated according to approved workflow |
+
+### 6.8 Laboratory Test Cases
+
+| Test ID | Test Scenario | Expected Result |
+|---|---|---|
+| LAB-001 | Create laboratory test request | Request created |
+| LAB-002 | View pending lab requests | Pending requests displayed |
+| LAB-003 | Enter test result | Result saved |
+| LAB-004 | Update test status | Status updated |
+| LAB-005 | Unauthorized user accesses restricted lab result | Access denied |
+
+## 7. Database Testing
+
+Database testing should verify:
+
+- Correct document creation.
+- Correct document updates.
+- Correct deletion or deactivation.
+- Unique field constraints where required.
+- Reference relationships.
+- Required field validation.
+- Index performance.
+- Data consistency.
+- Proper handling of missing records.
+
+## 8. Security Test Scenarios
+
+The following security scenarios should be tested:
+
+1. Access protected endpoints without authentication.
+2. Use an invalid JWT.
+3. Use an expired JWT.
+4. Access an admin endpoint as a patient.
+5. Access another patient's restricted information.
+6. Submit malicious or invalid input.
+7. Attempt excessive login requests.
+8. Upload an unsupported file type.
+9. Submit an invalid payment webhook.
+10. Verify that sensitive information is not exposed in API responses.
+
+Expected result: Unauthorized or invalid requests must be rejected safely.
+
+## 9. UI and Responsive Test Scenarios
+
+Verify:
+
+- Navigation links work correctly.
+- Forms show validation messages.
+- Buttons perform the expected actions.
+- Tables display correct information.
+- Pagination works.
+- Loading states appear correctly.
+- Empty states are understandable.
+- Error messages are user-friendly.
+- Dashboard layout adapts to screen sizes.
+- Mobile navigation works correctly.
+- Text and images remain readable.
+
+## 10. Bug Reporting Process
+
+Every identified defect should be documented.
+
+Recommended bug report format:
+
+| Field | Description |
+|---|---|
+| Bug ID | Unique identifier |
+| Title | Short issue description |
+| Module | Affected module |
+| Steps to Reproduce | Steps to reproduce the issue |
+| Expected Result | Expected behavior |
+| Actual Result | Observed behavior |
+| Severity | Critical, High, Medium, Low |
+| Status | Open, In Progress, Fixed, Retested |
+
+### Bug Severity
+
+- Critical: System-wide failure or serious security issue.
+- High: Important functionality is unavailable.
+- Medium: Functionality works incorrectly with a workaround.
+- Low: Minor UI or usability issue.
+
+## 11. Regression Testing
+
+Regression testing should be performed after important code changes.
+
+Examples:
+
+- Authentication changes.
+- Database schema changes.
+- Appointment workflow changes.
+- Payment integration changes.
+- Role permission changes.
+- Dashboard updates.
+
+Previously working features must continue to work after new changes.
+
+## 12. Test Automation Strategy
+
+Automate repetitive and important test cases where practical.
+
+Suggested automation priorities:
+
+1. Authentication workflows.
+2. Role-based access control.
+3. Patient management.
+4. Appointment booking.
+5. Payment verification.
+6. Medical record access restrictions.
+
+Run automated tests before merging important changes and before production deployment.
+
+## 13. Testing Exit Criteria
+
+Testing can be considered complete when:
+
+- All critical test cases pass.
+- No unresolved critical security defects remain.
+- Important user workflows work correctly.
+- Role-based permissions are verified.
+- Patient data access restrictions are tested.
+- API validation and error handling work correctly.
+- Responsive layouts are verified.
+- Important regression tests pass.
+- Known limitations are documented.
+
+## 14. Final Testing Checklist
+
+- [ ] Authentication tested.
+- [ ] Authorization tested.
+- [ ] Patient management tested.
+- [ ] Doctor management tested.
+- [ ] Appointment management tested.
+- [ ] Medical records tested.
+- [ ] Prescription workflow tested.
+- [ ] Admission and discharge tested.
+- [ ] Billing tested.
+- [ ] Payment integration tested, if implemented.
+- [ ] Pharmacy tested.
+- [ ] Laboratory tested.
+- [ ] API endpoints tested.
+- [ ] Database operations tested.
+- [ ] Security scenarios tested.
+- [ ] Mobile responsiveness tested.
+- [ ] Performance tested.
+- [ ] Regression testing completed.
+
+---
+
+**Document Status:** Proposed Testing Plan  
+**Project:** SmartCare Hospital Management System  
+**Version:** 1.0

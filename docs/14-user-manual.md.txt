@@ -1,0 +1,462 @@
+# 14 – User Manual
+
+# SmartCare – Hospital Management System
+
+**Project Name:** SmartCare  
+**Project Type:** Hospital Management System  
+**Tagline:** Smarter Care, Healthier Life.
+
+---
+
+# 1. Introduction
+
+## 1.1 Purpose
+
+এই User Manual-এর উদ্দেশ্য হলো SmartCare Hospital Management System কীভাবে ব্যবহার করতে হবে, তা বিভিন্ন User-কে বুঝতে সাহায্য করা।
+
+এই System-এর মাধ্যমে Hospital-এর দৈনন্দিন কার্যক্রম Digital পদ্ধতিতে পরিচালনা করা যাবে।
+
+## 1.2 User Roles
+
+SmartCare-এ প্রধানত ছয় ধরনের User থাকবে:
+
+1. Admin
+2. Doctor
+3. Patient
+4. Receptionist
+5. Pharmacist
+6. Laboratory Staff
+
+---
+
+# 2. Getting Started
+
+## 2.1 Access SmartCare
+
+1. Browser Open করবে।
+2. SmartCare Website-এর URL Visit করবে।
+3. Homepage থেকে প্রয়োজনীয় Option Select করবে।
+4. Login অথবা Register করবে।
+
+## 2.2 User Registration
+
+নতুন Patient Account তৈরি করার জন্য:
+
+1. Register Page Open করবে।
+2. Full Name লিখবে।
+3. Email Address লিখবে।
+4. Phone Number লিখবে।
+5. Password লিখবে।
+6. প্রয়োজনীয় Information পূরণ করবে।
+7. Register Button Click করবে।
+8. Registration সফল হলে Login করবে।
+
+## 2.3 User Login
+
+1. Login Page Open করবে।
+2. Registered Email লিখবে।
+3. Password লিখবে।
+4. Login Button Click করবে।
+5. Authentication সফল হলে Dashboard Open হবে।
+
+---
+
+# 3. Admin User Manual
+
+Admin পুরো System পরিচালনা করবে।
+
+## 3.1 Admin Dashboard
+
+Admin Dashboard থেকে দেখতে পারবে:
+
+- Total Users
+- Total Patients
+- Total Doctors
+- Total Appointments
+- Total Departments
+- Revenue Summary
+- Recent Activities
+
+## 3.2 User Management
+
+1. Admin Dashboard Open করবে।
+2. User Management Page-এ যাবে।
+3. User List দেখবে।
+4. User Details View করবে।
+5. প্রয়োজন অনুযায়ী User Update বা Deactivate করবে।
+6. Role এবং Permission পরিচালনা করবে।
+
+## 3.3 Doctor Management
+
+1. Doctor Management Open করবে।
+2. Add Doctor Select করবে।
+3. Doctor-এর Information প্রদান করবে।
+4. Department Assign করবে।
+5. Specialization এবং Qualification যোগ করবে।
+6. Save Button Click করবে।
+
+## 3.4 Department Management
+
+Admin নতুন Department তৈরি, Update এবং Deactivate করতে পারবে।
+
+উদাহরণ:
+
+- Cardiology
+- Neurology
+- Medicine
+- Orthopedics
+- Pediatrics
+- Dermatology
+
+## 3.5 Appointment Monitoring
+
+Admin সব Appointment দেখতে এবং প্রয়োজন অনুযায়ী Monitor করতে পারবে।
+
+## 3.6 Reports
+
+Admin বিভিন্ন ধরনের Report দেখতে পারবে:
+
+- Patient Reports
+- Doctor Reports
+- Appointment Reports
+- Revenue Reports
+- System Activity Reports
+
+---
+
+# 4. Patient User Manual
+
+Patient নিজের Account থেকে Hospital-এর বিভিন্ন Service ব্যবহার করতে পারবে।
+
+## 4.1 Patient Dashboard
+
+Patient Dashboard থেকে দেখতে পারবে:
+
+- Profile Information
+- Upcoming Appointments
+- Previous Appointments
+- Medical History
+- Prescriptions
+- Laboratory Reports
+- Payment History
+- Notifications
+
+## 4.2 Book Appointment
+
+1. Patient Login করবে।
+2. Appointment Page Open করবে।
+3. Department Select করবে।
+4. Doctor Select করবে।
+5. Available Date Select করবে।
+6. Available Time Slot Select করবে।
+7. Appointment Reason লিখবে।
+8. Booking Request Submit করবে।
+9. Appointment Status Check করবে।
+
+## 4.3 View Medical Records
+
+1. Patient Dashboard Open করবে।
+2. Medical Records Section-এ যাবে।
+3. Previous Medical Records দেখবে।
+4. Diagnosis এবং Doctor's Notes View করবে।
+
+## 4.4 View Prescription
+
+1. Prescription Section Open করবে।
+2. Available Prescription Select করবে।
+3. Medicine Name দেখবে।
+4. Dosage এবং Duration দেখবে।
+5. Doctor-এর Instructions Follow করবে।
+
+**Important:** Prescription অনুযায়ী Medicine গ্রহণের আগে প্রয়োজন হলে Doctor বা Pharmacist-এর পরামর্শ নিতে হবে।
+
+## 4.5 Laboratory Reports
+
+1. Laboratory Reports Section Open করবে।
+2. Available Report Select করবে।
+3. Report View বা Download করবে।
+
+## 4.6 Payment
+
+1. Billing Section Open করবে।
+2. Pending Bill দেখবে।
+3. Bill Details যাচাই করবে।
+4. Available Payment Method Select করবে।
+5. Payment Complete করবে।
+6. Payment Receipt সংগ্রহ করবে।
+
+---
+
+# 5. Doctor User Manual
+
+Doctor Patient Consultation এবং Medical Information পরিচালনা করবে।
+
+## 5.1 Doctor Dashboard
+
+Doctor Dashboard থেকে দেখতে পারবে:
+
+- Today's Appointments
+- Total Patients
+- Upcoming Appointments
+- Completed Appointments
+- Recent Medical Records
+
+## 5.2 Manage Appointments
+
+1. Doctor Login করবে।
+2. Appointment Section Open করবে।
+3. Assigned Appointments দেখবে।
+4. Patient Information View করবে।
+5. Appointment Status Update করবে।
+
+## 5.3 Patient Consultation
+
+1. Appointment Select করবে।
+2. Patient Medical History দেখবে।
+3. Patient Examine করবে।
+4. Diagnosis লিখবে।
+5. Medical Record তৈরি করবে।
+6. প্রয়োজন অনুযায়ী Prescription তৈরি করবে।
+7. Consultation Complete করবে।
+
+## 5.4 Create Prescription
+
+1. Patient Select করবে।
+2. Prescription Section Open করবে।
+3. Medicine Select করবে।
+4. Dosage লিখবে।
+5. Frequency এবং Duration লিখবে।
+6. Instructions যোগ করবে।
+7. Prescription Save করবে।
+
+## 5.5 Medical Record Management
+
+Doctor অনুমোদিত Patient-এর Medical Record Create এবং Update করতে পারবে।
+
+---
+
+# 6. Receptionist User Manual
+
+Receptionist Hospital-এর Front Desk এবং Appointment কার্যক্রম পরিচালনা করবে।
+
+## 6.1 Receptionist Dashboard
+
+- Patient Registration
+- Appointment Requests
+- Appointment Schedule
+- Admission Information
+- Discharge Information
+
+## 6.2 Patient Registration
+
+1. Patient Management Open করবে।
+2. Add Patient Select করবে।
+3. Patient Information লিখবে।
+4. প্রয়োজনীয় Details যাচাই করবে।
+5. Save Button Click করবে।
+
+## 6.3 Appointment Management
+
+1. Appointment Management Open করবে।
+2. Pending Appointment দেখবে।
+3. Doctor এবং Time Slot যাচাই করবে।
+4. Appointment Confirm বা Reject করবে।
+5. Patient-কে Status সম্পর্কে Notify করবে।
+
+## 6.4 Admission Management
+
+1. Patient Select করবে।
+2. Admission Request তৈরি করবে।
+3. Available Room এবং Bed যাচাই করবে।
+4. Room Assign করবে।
+5. Admission Information Save করবে।
+
+## 6.5 Discharge Management
+
+1. Admitted Patient Select করবে।
+2. Discharge Information যাচাই করবে।
+3. Final Bill প্রস্তুত করবে।
+4. অনুমোদিত Discharge Process Complete করবে।
+5. Room এবং Bed Availability Update করবে।
+
+---
+
+# 7. Pharmacist User Manual
+
+Pharmacist Pharmacy এবং Medicine Inventory পরিচালনা করবে।
+
+## 7.1 Pharmacist Dashboard
+
+- Total Medicines
+- Available Stock
+- Low Stock Medicines
+- Expired Medicines
+- Prescription Requests
+
+## 7.2 Medicine Management
+
+1. Medicine Management Open করবে।
+2. Add Medicine Select করবে।
+3. Medicine Name লিখবে।
+4. Category এবং Manufacturer যোগ করবে।
+5. Unit Price লিখবে।
+6. Stock Quantity লিখবে।
+7. Expiry Date যোগ করবে।
+8. Save করবে।
+
+## 7.3 Prescription Management
+
+1. Prescription Requests Open করবে।
+2. Patient Prescription Select করবে।
+3. Prescription Verify করবে।
+4. Medicine Availability Check করবে।
+5. Medicine Prepare করবে।
+6. Dispensing Information Update করবে।
+
+## 7.4 Stock Management
+
+Pharmacist Medicine Stock:
+
+- Add
+- Update
+- Monitor
+- Expiry Check
+
+করতে পারবে।
+
+---
+
+# 8. Laboratory Staff User Manual
+
+Laboratory Staff Patient-এর Lab Test এবং Report পরিচালনা করবে।
+
+## 8.1 Laboratory Dashboard
+
+- Pending Lab Orders
+- Processing Orders
+- Completed Tests
+- Recent Reports
+
+## 8.2 Manage Lab Orders
+
+1. Laboratory Dashboard Open করবে।
+2. Lab Orders Section-এ যাবে।
+3. Pending Order Select করবে।
+4. Patient Information যাচাই করবে।
+5. Required Tests দেখবে।
+6. Test Processing শুরু করবে।
+
+## 8.3 Enter Test Results
+
+1. Processing Lab Order Select করবে।
+2. Test Result লিখবে।
+3. প্রয়োজনীয় Report File Upload করবে।
+4. Information Review করবে।
+5. Result Save করবে।
+6. Authorized Review শেষে Report Publish করবে।
+
+---
+
+# 9. Notification System
+
+SmartCare বিভিন্ন গুরুত্বপূর্ণ কার্যক্রমের জন্য Notification প্রদান করবে।
+
+উদাহরণ:
+
+- Appointment Confirmation
+- Appointment Cancellation
+- Prescription Available
+- Laboratory Report Available
+- Payment Confirmation
+- Admission Update
+- Discharge Update
+
+User Dashboard থেকে Notification দেখতে পারবে।
+
+---
+
+# 10. Account & Security
+
+প্রতিটি User-এর Account Security বজায় রাখতে হবে।
+
+## Security Guidelines
+
+1. শক্তিশালী Password ব্যবহার করবে।
+2. Password অন্য কারও সঙ্গে Share করবে না।
+3. কাজ শেষে Logout করবে।
+4. অপরিচিত Device থেকে Login করলে সতর্ক থাকবে।
+5. অন্য User-এর Account ব্যবহার করবে না।
+6. অনুমতি ছাড়া Medical Information Access করবে না।
+
+## Account Management
+
+- View Profile
+- Update Profile
+- Change Password
+- Logout
+
+---
+
+# 11. Troubleshooting
+
+| Problem | Possible Solution |
+|---|---|
+| Login Failed | Email ও Password যাচাই করবে |
+| Registration Failed | Required Information যাচাই করবে |
+| Appointment Not Available | অন্য Time Slot Select করবে |
+| Payment Failed | Payment Information যাচাই করবে |
+| Report Not Found | Laboratory Staff-এর সঙ্গে যোগাযোগ করবে |
+| Dashboard Not Loading | Internet Connection যাচাই করবে |
+| Unauthorized Access | সঠিক Account দিয়ে Login করবে |
+
+---
+
+# 12. Frequently Asked Questions (FAQ)
+
+### Q1. কীভাবে Appointment Book করব?
+
+Patient Dashboard থেকে Appointment Page Open করে Doctor, Date এবং Time Slot Select করতে হবে।
+
+### Q2. কীভাবে Medical History দেখব?
+
+Patient Dashboard-এর Medical Records Section থেকে দেখা যাবে।
+
+### Q3. Doctor কীভাবে Prescription তৈরি করবেন?
+
+Doctor Dashboard থেকে Patient Select করে Prescription তৈরি করতে পারবেন।
+
+### Q4. Laboratory Report কোথায় পাওয়া যাবে?
+
+Patient Dashboard-এর Laboratory Reports Section-এ পাওয়া যাবে।
+
+### Q5. কীভাবে Payment করব?
+
+Billing Section থেকে Available Payment Method ব্যবহার করে Payment করা যাবে।
+
+### Q6. Password ভুলে গেলে কী করব?
+
+Password Reset Feature থাকলে সেটি ব্যবহার করতে হবে। না থাকলে Admin-এর সহায়তা নিতে হবে।
+
+---
+
+# 13. Important Notes
+
+1. User-এর Role অনুযায়ী Dashboard এবং Permission নির্ধারিত হবে।
+2. Sensitive Medical Information সুরক্ষিত রাখতে হবে।
+3. Unauthorized User কোনো Protected Information Access করতে পারবে না।
+4. Payment Status Server-Side Verify করতে হবে।
+5. System-এর Feature এবং Interface Development-এর সময় পরিবর্তিত হতে পারে।
+
+---
+
+# 14. Final Notes
+
+এই User Manual SmartCare-এর বিভিন্ন User কীভাবে System ব্যবহার করবে তা বোঝানোর জন্য তৈরি করা হয়েছে।
+
+বাস্তব System-এর Feature অনুযায়ী Manual Update করতে হবে।
+
+**Previous Document:** 13 – Workflow Diagrams
+
+**Next Document:** 15 – Change Log
+
+**Project:** SmartCare – Hospital Management System

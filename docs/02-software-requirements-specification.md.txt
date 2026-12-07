@@ -1,0 +1,912 @@
+# SmartCare Hospital Management System
+## Software Requirements Specification (SRS)
+
+**Project Name:** SmartCare  
+**Tagline:** Smarter Care, Healthier Life.  
+**Document Version:** 1.0  
+**Document Type:** Software Requirements Specification  
+**Status:** Proposed
+
+---
+
+# 1. Introduction
+
+## 1.1 Purpose
+
+This document defines the functional and non-functional requirements of the SmartCare Hospital Management System.
+
+It describes the system's features, user roles, permissions, business rules, system constraints, and expected behavior.
+
+This document will serve as a reference for developers, designers, testers, and project stakeholders during development.
+
+## 1.2 Project Scope
+
+SmartCare is a web-based Hospital Management System designed to manage hospital operations through a centralized platform.
+
+The system will provide separate dashboards and features for administrators, doctors, patients, receptionists, pharmacists, and laboratory staff.
+
+The main purpose is to reduce manual work, improve information management, and make hospital services easier to access.
+
+## 1.3 Intended Users
+
+- Hospital Administrators
+- Doctors
+- Patients
+- Receptionists
+- Pharmacists
+- Laboratory Staff
+- Development and Testing Teams
+
+## 1.4 Definitions
+
+| Term | Description |
+|---|---|
+| HMS | Hospital Management System |
+| Admin | System administrator |
+| RBAC | Role-Based Access Control |
+| JWT | JSON Web Token |
+| API | Application Programming Interface |
+| CRUD | Create, Read, Update, Delete |
+| OPD | Outpatient Department |
+| UI | User Interface |
+| UX | User Experience |
+| SRS | Software Requirements Specification |
+
+---
+
+# 2. Overall System Description
+
+## 2.1 Product Perspective
+
+SmartCare will be developed as a full-stack web application.
+
+The system will use:
+
+- Next.js for the frontend.
+- TypeScript for application development.
+- Tailwind CSS for styling.
+- shadcn/ui for reusable UI components.
+- Node.js and Express.js for the backend.
+- MongoDB and Mongoose for database management.
+- JWT for authentication.
+- bcrypt for password hashing.
+
+The frontend and backend will communicate through REST APIs.
+
+## 2.2 Product Functions
+
+The system will provide the following major functions:
+
+1. User registration and authentication.
+2. Role-based dashboard access.
+3. Patient management.
+4. Doctor and department management.
+5. Appointment booking and management.
+6. Medical record management.
+7. Prescription management.
+8. Patient admission and discharge management.
+9. Billing and payment management.
+10. Pharmacy and medicine inventory management.
+11. Laboratory test management.
+12. Notification management.
+13. Reports and analytics.
+14. System administration.
+
+## 2.3 User Classes
+
+### Admin
+
+The Admin manages the overall system, users, departments, doctors, and hospital operations.
+
+### Doctor
+
+The Doctor manages appointments, patient consultations, medical records, and prescriptions.
+
+### Patient
+
+The Patient can manage their profile, book appointments, and view authorized medical information.
+
+### Receptionist
+
+The Receptionist manages patient registration, appointments, admissions, and billing-related administrative tasks.
+
+### Pharmacist
+
+The Pharmacist manages medicines, inventory, and prescription-related medicine dispensing.
+
+### Laboratory Staff
+
+Laboratory Staff manage laboratory tests, test orders, and test results.
+
+---
+
+# 3. User Roles and Permission Requirements
+
+The system must use Role-Based Access Control (RBAC).
+
+Each user must only access the features and information permitted for their assigned role.
+
+## 3.1 Role Permission Matrix
+
+| Module | Admin | Doctor | Patient | Receptionist | Pharmacist | Lab Staff |
+|---|---|---|---|---|---|---|
+| Dashboard | Full | Assigned | Own | Assigned | Assigned | Assigned |
+| User Management | Full | No | Own Profile | Limited | No | No |
+| Patient Management | Full | Assigned Patients | Own Profile | Full | Limited | Limited |
+| Doctor Management | Full | Own Profile | View | View | No | No |
+| Appointments | Full | Assigned | Own | Full | No | No |
+| Medical Records | Full/Authorized | Assigned | Own/Authorized | Limited | Limited | Limited |
+| Prescriptions | Authorized | Create/Manage | View Own | Limited | View Relevant | No |
+| Admissions | Full | View Assigned | Own | Manage | No | No |
+| Billing | Full | View | Own | Manage | Limited | No |
+| Pharmacy | Full | No | No | No | Manage | No |
+| Laboratory | Full | View Assigned | View Own | Manage Orders | No | Manage |
+| Reports | Full | Limited | No | Limited | Limited | Limited |
+| Settings | Full | No | No | No | No | No |
+
+**Note:** The final permission rules must be confirmed with hospital management. Access to medical information must be restricted according to the user's responsibilities.
+
+## 3.2 General Permission Rules
+
+- Every authenticated user must have an assigned role.
+- Users must not access unauthorized routes or APIs.
+- Patients must only access their own information.
+- Doctors must only access patients and records assigned or authorized to them.
+- Staff members must only access information necessary for their responsibilities.
+- Admin actions must be protected and recorded where appropriate.
+- Hiding a frontend button is not sufficient security; backend authorization is mandatory.
+
+---
+
+# 4. Functional Requirements
+
+Functional requirements describe what the system must do.
+
+## 4.1 Authentication and User Management
+
+### FR-001: User Registration
+
+The system must allow patients to create an account using required registration information.
+
+### FR-002: User Login
+
+The system must allow registered users to log in using valid credentials.
+
+### FR-003: User Logout
+
+The system must allow authenticated users to log out securely.
+
+### FR-004: Password Security
+
+The system must store passwords using secure password hashing.
+
+### FR-005: Role-Based Access
+
+The system must provide access according to the user's assigned role.
+
+### FR-006: Profile Management
+
+Users must be able to view and update permitted profile information.
+
+### FR-007: Account Management
+
+Admin must be able to activate, deactivate, and manage user accounts.
+
+### FR-008: Password Recovery
+
+The system should provide a secure password reset process.
+
+## 4.2 Patient Management
+
+### FR-009: Patient Registration
+
+Receptionists and authorized staff must be able to register new patients.
+
+### FR-010: Patient Information
+
+The system must store patient information, including:
+
+- Patient ID
+- Full name
+- Date of birth
+- Gender
+- Phone number
+- Email
+- Address
+- Emergency contact
+- Blood group (optional)
+
+### FR-011: Patient Search
+
+Authorized staff must be able to search patients using patient ID, name, phone number, or other supported filters.
+
+### FR-012: Patient Profile
+
+The system must display the patient's authorized information and relevant history.
+
+### FR-013: Patient Update
+
+Authorized users must be able to update patient information.
+
+## 4.3 Doctor and Department Management
+
+### FR-014: Doctor Registration
+
+Admin must be able to add doctors to the system.
+
+### FR-015: Doctor Information
+
+The system must maintain:
+
+- Doctor ID
+- Full name
+- Profile image
+- Specialization
+- Department
+- Qualifications
+- Experience
+- Contact information
+- Availability
+- Consultation fee
+
+### FR-016: Department Management
+
+Admin must be able to create, update, and manage hospital departments.
+
+### FR-017: Doctor Search
+
+Users must be able to search and filter doctors by name, specialization, or department.
+
+### FR-018: Doctor Availability
+
+The system must display doctor availability according to configured schedules.
+
+## 4.4 Appointment Management
+
+### FR-019: Appointment Booking
+
+Patients and authorized receptionists must be able to book appointments.
+
+### FR-020: Appointment Information
+
+Each appointment must contain:
+
+- Appointment ID
+- Patient ID
+- Doctor ID
+- Department
+- Appointment date
+- Appointment time
+- Appointment status
+- Booking date
+
+### FR-021: Appointment Status
+
+The system must support the following statuses:
+
+- Pending
+- Confirmed
+- Completed
+- Cancelled
+- Rejected
+- No-show
+
+### FR-022: Appointment Management
+
+Doctors and authorized staff must be able to view and manage assigned appointments.
+
+### FR-023: Appointment Cancellation
+
+Patients and authorized staff must be able to cancel appointments according to hospital policy.
+
+### FR-024: Schedule Conflict Prevention
+
+The system must prevent conflicting appointments for the same doctor and time slot.
+
+## 4.5 Medical Records Management
+
+### FR-025: Medical Record Creation
+
+Authorized doctors must be able to create medical records for patients.
+
+### FR-026: Medical Record Information
+
+Medical records may contain:
+
+- Patient ID
+- Doctor ID
+- Appointment ID
+- Visit date
+- Symptoms
+- Diagnosis
+- Clinical notes
+- Treatment plan
+- Follow-up date
+
+### FR-027: Medical Record Access
+
+Patients must be able to view medical records specifically authorized for patient access.
+
+### FR-028: Medical Record Protection
+
+Only authorized users may create, update, or access medical records.
+
+## 4.6 Prescription Management
+
+### FR-029: Prescription Creation
+
+Doctors must be able to create prescriptions for patients.
+
+### FR-030: Prescription Information
+
+A prescription may contain:
+
+- Patient information
+- Doctor information
+- Medicine name
+- Dosage
+- Frequency
+- Duration
+- Instructions
+- Prescription date
+
+### FR-031: Prescription History
+
+Authorized users must be able to view relevant prescription history.
+
+### FR-032: Prescription Access
+
+Patients must be able to view their own authorized prescriptions.
+
+## 4.7 Admission and Discharge Management
+
+### FR-033: Patient Admission
+
+Authorized staff must be able to admit patients.
+
+### FR-034: Admission Information
+
+The system must maintain:
+
+- Admission ID
+- Patient ID
+- Assigned doctor
+- Department
+- Room number
+- Bed number
+- Admission date
+- Admission status
+
+### FR-035: Bed Management
+
+The system should display room and bed availability.
+
+### FR-036: Discharge Management
+
+Authorized staff must be able to record patient discharge information.
+
+### FR-037: Admission Status
+
+The system must support:
+
+- Admitted
+- Discharged
+- Cancelled
+
+## 4.8 Billing and Payment Management
+
+### FR-038: Invoice Generation
+
+The system must generate invoices for hospital services.
+
+### FR-039: Invoice Information
+
+Invoices may include:
+
+- Invoice ID
+- Patient ID
+- Appointment or admission reference
+- Service charges
+- Medicine charges
+- Laboratory charges
+- Discount
+- Total amount
+- Payment status
+
+### FR-040: Payment Recording
+
+Authorized staff must be able to record payments.
+
+### FR-041: Payment Status
+
+The system must support:
+
+- Unpaid
+- Partially Paid
+- Paid
+- Refunded
+- Failed
+
+### FR-042: Payment History
+
+Patients and authorized staff must be able to view relevant payment history.
+
+### FR-043: Payment Integration
+
+The system may integrate with supported payment gateways in the future.
+
+Payment gateway integration must include secure payment verification.
+
+## 4.9 Pharmacy Management
+
+### FR-044: Medicine Management
+
+Authorized pharmacists must be able to add, update, and manage medicines.
+
+### FR-045: Medicine Information
+
+The system must maintain:
+
+- Medicine ID
+- Medicine name
+- Category
+- Manufacturer
+- Unit price
+- Available quantity
+- Expiry date
+- Batch number
+
+### FR-046: Inventory Management
+
+The system must track medicine stock levels.
+
+### FR-047: Stock Alerts
+
+The system should notify authorized staff when stock is low or medicines are near expiry.
+
+### FR-048: Medicine Dispensing
+
+Authorized pharmacists must be able to record medicine dispensing against valid prescriptions where applicable.
+
+## 4.10 Laboratory Management
+
+### FR-049: Laboratory Test Management
+
+Authorized laboratory staff must be able to manage available tests.
+
+### FR-050: Test Order
+
+Authorized users must be able to create laboratory test orders for patients.
+
+### FR-051: Test Information
+
+The system must maintain:
+
+- Test ID
+- Test name
+- Patient ID
+- Doctor ID
+- Test price
+- Order date
+- Test status
+
+### FR-052: Test Result
+
+Authorized laboratory staff must be able to enter test results.
+
+### FR-053: Test Result Access
+
+Doctors and patients must be able to view results according to their access permissions.
+
+### FR-054: Test Status
+
+The system should support:
+
+- Pending
+- Sample Collected
+- Processing
+- Completed
+- Cancelled
+
+## 4.11 Notification Management
+
+### FR-055: Appointment Notifications
+
+The system should notify relevant users about appointment booking, confirmation, cancellation, and updates.
+
+### FR-056: Payment Notifications
+
+The system should notify users about relevant payment status changes.
+
+### FR-057: System Notifications
+
+The system should provide dashboard notifications for relevant activities.
+
+## 4.12 Reports and Analytics
+
+### FR-058: Admin Reports
+
+Admin must be able to view operational reports.
+
+### FR-059: Appointment Reports
+
+The system should provide appointment statistics.
+
+### FR-060: Patient Reports
+
+The system should provide patient registration and patient activity reports.
+
+### FR-061: Revenue Reports
+
+Authorized users must be able to view revenue and payment summaries.
+
+### FR-062: Inventory Reports
+
+The system should provide medicine stock and expiry reports.
+
+### FR-063: Laboratory Reports
+
+The system should provide laboratory order and test status reports.
+
+---
+
+# 5. Non-Functional Requirements
+
+Non-functional requirements define how well the system should operate.
+
+## 5.1 Performance
+
+- Common pages should load efficiently under normal network conditions.
+- API responses should be optimized.
+- Database queries should use appropriate indexes.
+- Large datasets should use pagination.
+- Images and uploaded files should be optimized.
+
+## 5.2 Security
+
+- Passwords must be securely hashed.
+- Protected APIs must require authentication.
+- Role-based authorization must be enforced on the backend.
+- Sensitive patient information must not be exposed to unauthorized users.
+- Inputs must be validated and sanitized.
+- Secrets must be stored in environment variables.
+- Important security-related activities should be logged.
+
+## 5.3 Usability
+
+- The interface must be easy to understand.
+- Navigation must be consistent.
+- Forms must provide clear validation messages.
+- Dashboards must display relevant information for each role.
+- Users should receive clear success and error feedback.
+
+## 5.4 Reliability
+
+- The system should handle unexpected errors gracefully.
+- Failed operations should provide understandable error messages.
+- Important records should not be lost during normal application failures.
+- Database backup procedures should be established.
+
+## 5.5 Scalability
+
+- The backend should use a modular structure.
+- Database queries and indexes should support growing data.
+- New modules should be added without major architectural changes.
+
+## 5.6 Compatibility
+
+The application should support modern versions of:
+
+- Google Chrome
+- Microsoft Edge
+- Mozilla Firefox
+- Safari
+
+## 5.7 Responsiveness
+
+The application must support:
+
+- Desktop computers
+- Laptops
+- Tablets
+- Smartphones
+
+## 5.8 Maintainability
+
+- Code should follow a consistent structure.
+- Reusable components should be preferred.
+- API endpoints should follow consistent conventions.
+- Important functions should have appropriate documentation.
+- Environment-specific configuration should be separated.
+
+---
+
+# 6. Business Rules
+
+The following business rules define important system behavior.
+
+### BR-001: Unique User Identity
+
+Each user account must have a unique email address or another configured unique identifier.
+
+### BR-002: Role Assignment
+
+Every staff account must have an authorized role assigned by Admin.
+
+### BR-003: Appointment Availability
+
+An appointment can only be booked when the selected doctor has an available time slot.
+
+### BR-004: Appointment Conflict
+
+A doctor cannot have two confirmed appointments in the same unavailable time slot.
+
+### BR-005: Medical Record Ownership
+
+Medical records must be linked to the correct patient and authorized doctor.
+
+### BR-006: Prescription Authorization
+
+Only authorized doctors can create or modify prescriptions.
+
+### BR-007: Patient Data Privacy
+
+Users must not access another patient's private information without proper authorization.
+
+### BR-008: Bed Availability
+
+A bed cannot be assigned to multiple active admissions at the same time.
+
+### BR-009: Invoice Calculation
+
+Invoice totals must be calculated by the system using the configured charges, discounts, and applicable adjustments.
+
+### BR-010: Payment Verification
+
+Online payment status must be updated only after successful verification from the payment provider.
+
+### BR-011: Inventory Control
+
+Medicine dispensing must update available stock according to the recorded quantity.
+
+### BR-012: Medicine Expiry
+
+Expired medicines must not be treated as available stock for dispensing.
+
+### BR-013: Laboratory Result Authorization
+
+Only authorized laboratory staff can enter or update laboratory results.
+
+### BR-014: Auditability
+
+Important changes to sensitive records should be traceable through audit logs.
+
+---
+
+# 7. Use Cases
+
+## UC-001: Patient Registration
+
+**Actor:** Patient / Receptionist
+
+**Precondition:** The user is not already registered with the same unique identifier.
+
+**Main Flow:**
+
+1. User opens the registration page.
+2. User enters required information.
+3. System validates the submitted information.
+4. System checks for duplicate accounts.
+5. System creates the patient account.
+6. System displays a success message.
+
+**Postcondition:** A patient account is created.
+
+## UC-002: User Login
+
+**Actor:** All registered users
+
+**Precondition:** The user has an active account.
+
+**Main Flow:**
+
+1. User opens the login page.
+2. User enters email and password.
+3. System validates credentials.
+4. System creates an authenticated session.
+5. System redirects the user to the appropriate dashboard.
+
+**Postcondition:** The user is authenticated.
+
+## UC-003: Appointment Booking
+
+**Actor:** Patient / Receptionist
+
+**Precondition:** Patient and doctor records exist.
+
+**Main Flow:**
+
+1. User opens the appointment page.
+2. User searches for a doctor.
+3. User selects an available date and time.
+4. User submits the appointment request.
+5. System checks availability again.
+6. System creates the appointment.
+7. System displays the appointment confirmation or pending status.
+
+**Postcondition:** An appointment record is created.
+
+## UC-004: Doctor Creates Prescription
+
+**Actor:** Doctor
+
+**Precondition:** The doctor is authenticated and authorized to access the patient.
+
+**Main Flow:**
+
+1. Doctor opens the patient profile.
+2. Doctor reviews relevant medical information.
+3. Doctor creates a prescription.
+4. Doctor adds medicine and dosage information.
+5. Doctor saves the prescription.
+6. System stores the prescription.
+
+**Postcondition:** A prescription is linked to the patient.
+
+## UC-005: Receptionist Generates Invoice
+
+**Actor:** Receptionist / Authorized Staff
+
+**Precondition:** A patient and relevant service record exist.
+
+**Main Flow:**
+
+1. Staff opens the billing module.
+2. Staff selects a patient.
+3. Staff selects relevant services or charges.
+4. System calculates the invoice total.
+5. Staff reviews and confirms the invoice.
+6. System generates an invoice.
+
+**Postcondition:** An invoice is created.
+
+## UC-006: Laboratory Staff Updates Test Result
+
+**Actor:** Laboratory Staff
+
+**Precondition:** A valid laboratory order exists.
+
+**Main Flow:**
+
+1. Staff opens the laboratory dashboard.
+2. Staff selects a pending test order.
+3. Staff enters the test result.
+4. Staff saves the result.
+5. System updates the test status.
+6. Authorized users can view the result.
+
+**Postcondition:** The laboratory result is stored.
+
+---
+
+# 8. Data Validation Requirements
+
+The system must validate user input before processing or storing it.
+
+| Field | Validation |
+|---|---|
+| Full Name | Required where applicable |
+| Email | Valid email format |
+| Phone | Valid configured phone format |
+| Password | Must follow password policy |
+| Date of Birth | Must be a valid date |
+| Appointment Date | Must follow booking rules |
+| Appointment Time | Must be an available time slot |
+| Medicine Quantity | Must be a valid positive quantity |
+| Medicine Price | Must not be negative |
+| Invoice Amount | Must be calculated and validated |
+| Test Result | Must follow the configured test data format |
+
+Validation must be implemented on both frontend and backend. Frontend validation alone is not sufficient.
+
+---
+
+# 9. System Constraints
+
+1. The system requires an internet connection for normal web access.
+2. Users must have supported browsers.
+3. Database access must be secured.
+4. Only authorized users can access protected modules.
+5. Third-party services depend on their availability and configuration.
+6. File upload limits and allowed file types must be configured.
+7. Actual hospital workflows may require additional requirements.
+
+---
+
+# 10. Assumptions and Dependencies
+
+## 10.1 Assumptions
+
+- Hospital management will provide accurate operational information.
+- Admin will manage staff accounts and role assignments.
+- Doctors and authorized staff will enter accurate information.
+- Patients will provide valid registration details.
+- The hospital will define appointment schedules and service charges.
+- Hospital management will approve the final permission policies.
+
+## 10.2 Dependencies
+
+- MongoDB database availability.
+- Backend API availability.
+- Frontend hosting availability.
+- Internet connectivity.
+- Optional email, file storage, and payment gateway services.
+
+---
+
+# 11. Out of Scope
+
+The following features are not included in the initial proposed release unless separately approved:
+
+- AI-based medical diagnosis.
+- Automatic treatment recommendations.
+- Video consultation.
+- Ambulance tracking.
+- Advanced insurance claim processing.
+- Integration with external national health databases.
+- IoT-based patient monitoring.
+- Native Android and iOS applications.
+
+These features may be considered for future versions.
+
+---
+
+# 12. Acceptance Criteria
+
+The initial system can be considered ready for release when:
+
+1. Users can register and log in successfully.
+2. Role-based dashboard access works correctly.
+3. Unauthorized users cannot access protected APIs.
+4. Admin can manage users, doctors, and departments.
+5. Patients can be registered and searched.
+6. Appointments can be booked and managed.
+7. Doctors can create authorized medical records and prescriptions.
+8. Admission and discharge records can be managed.
+9. Invoices can be generated accurately.
+10. Payment records can be managed securely.
+11. Pharmacy inventory can be updated.
+12. Laboratory orders and results can be managed.
+13. Relevant notifications work correctly.
+14. Reports display accurate data.
+15. The application works on desktop and mobile devices.
+16. Critical workflows pass the required tests.
+
+---
+
+# 13. Future Enhancements
+
+Possible future enhancements include:
+
+- Online doctor consultation.
+- Video consultation.
+- Mobile application.
+- Advanced analytics dashboard.
+- Automated appointment reminders.
+- Insurance management.
+- Advanced reporting and exports.
+- External laboratory integration.
+- Multi-branch hospital support.
+
+---
+
+# 14. Conclusion
+
+This Software Requirements Specification defines the proposed requirements of the SmartCare Hospital Management System.
+
+It provides a structured foundation for designing, developing, testing, and deploying the application.
+
+All requirements should be reviewed and approved by the relevant hospital stakeholders before production implementation.
+
+**Project:** SmartCare Hospital Management System  
+**Tagline:** Smarter Care, Healthier Life.

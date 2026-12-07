@@ -1,0 +1,755 @@
+# SmartCare Hospital Management System
+## System Architecture Document
+
+**Project Name:** SmartCare  
+**Tagline:** Smarter Care, Healthier Life.  
+**Document Version:** 1.0  
+**Architecture Style:** Client-Server Architecture  
+**Backend Pattern:** Modular Monolithic Architecture  
+**API Style:** REST API  
+**Status:** Proposed
+
+---
+
+# 1. Introduction
+
+## 1.1 Purpose
+
+This document describes the technical architecture of the SmartCare Hospital Management System.
+
+It explains how the frontend, backend, database, authentication system, and external services will work together.
+
+The architecture provides a structured foundation for application development, integration, testing, and deployment.
+
+## 1.2 Architecture Overview
+
+SmartCare will follow a Client-Server Architecture.
+
+The application will have three main layers:
+
+1. Presentation Layer — Frontend
+2. Application Layer — Backend
+3. Data Layer — Database
+
+The frontend will communicate with the backend through REST APIs. The backend will process business logic and interact with MongoDB.
+
+---
+
+# 2. Technology Stack
+
+## 2.1 Frontend
+
+| Technology | Purpose |
+|---|---|
+| Next.js | Frontend framework |
+| React | UI development |
+| TypeScript | Type safety |
+| Tailwind CSS | Styling |
+| shadcn/ui | Reusable UI components |
+| React Hook Form | Form management |
+| Zod | Schema validation |
+| TanStack Query | API data fetching and caching |
+| Recharts | Dashboard charts |
+| Lucide React | Icons |
+
+## 2.2 Backend
+
+| Technology | Purpose |
+|---|---|
+| Node.js | JavaScript runtime |
+| Express.js | Backend framework |
+| TypeScript | Type safety |
+| MongoDB | NoSQL database |
+| Mongoose | MongoDB object modeling |
+| JWT | Authentication |
+| bcrypt | Password hashing |
+| Zod | Request validation |
+| Multer | File upload handling |
+| Nodemailer | Email notifications |
+| Helmet | HTTP security headers |
+| CORS | Cross-origin resource configuration |
+
+## 2.3 External Services
+
+| Service | Purpose |
+|---|---|
+| Cloudinary | Image and document storage |
+| Stripe / Supported Payment Gateway | Online payment processing |
+| Email Service | Email notifications |
+| MongoDB Atlas | Cloud database hosting |
+
+External services are optional integrations and must be configured separately.
+
+---
+
+# 3. High-Level System Architecture
+
+```mermaid
+flowchart TD
+    A[Users]
+    B[Next.js Frontend]
+    C[Express.js Backend]
+    D[Authentication Middleware]
+    E[Role-Based Authorization]
+    F[Business Logic / Services]
+    G[Mongoose Models]
+    H[(MongoDB Database)]
+    I[External Services]
+
+    A --> B
+    B -->|REST API Requests| C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+    G --> H
+    F --> I
+    C -->|JSON Response| B
+    B --> A
+```
+
+## 3.1 Architecture Explanation
+
+### Users
+
+Users access SmartCare through a web browser.
+
+Supported roles:
+
+- Admin
+- Doctor
+- Patient
+- Receptionist
+- Pharmacist
+- Laboratory Staff
+
+### Frontend
+
+The Next.js frontend provides:
+
+- Public website.
+- Login and registration.
+- Role-based dashboards.
+- Forms and tables.
+- Appointment management.
+- Patient information.
+- Billing and reports.
+
+### Backend
+
+The Express.js backend handles:
+
+- API requests.
+- Authentication.
+- Authorization.
+- Business logic.
+- Data validation.
+- Database operations.
+- External service integration.
+
+### Database
+
+MongoDB stores application data, including:
+
+- Users
+- Patients
+- Doctors
+- Departments
+- Appointments
+- Medical records
+- Prescriptions
+- Invoices
+- Payments
+- Medicines
+- Laboratory records
+
+---
+
+# 4. Frontend Architecture
+
+## 4.1 Frontend Structure
+
+The frontend will use Next.js App Router.
+
+The application will use a feature-based structure to keep related pages, components, and utilities organized.
+
+## 4.2 Proposed Folder Structure
+
+```text
+client/
+│
+├── public/
+│   ├── images/
+│   ├── icons/
+│   └── logo/
+│
+├── src/
+│   │
+│   ├── app/
+│   │   ├── (public)/
+│   │   │   ├── page.tsx
+│   │   │   ├── about/
+│   │   │   ├── doctors/
+│   │   │   ├── departments/
+│   │   │   └── contact/
+│   │   │
+│   │   ├── (auth)/
+│   │   │   ├── login/
+│   │   │   └── register/
+│   │   │
+│   │   ├── dashboard/
+│   │   │   ├── admin/
+│   │   │   ├── doctor/
+│   │   │   ├── patient/
+│   │   │   ├── receptionist/
+│   │   │   ├── pharmacist/
+│   │   │   └── laboratory/
+│   │   │
+│   │   ├── layout.tsx
+│   │   └── globals.css
+│   │
+│   ├── components/
+│   │   ├── ui/
+│   │   ├── shared/
+│   │   ├── layout/
+│   │   └── forms/
+│   │
+│   ├── features/
+│   │   ├── auth/
+│   │   ├── patients/
+│   │   ├── doctors/
+│   │   ├── appointments/
+│   │   ├── medical-records/
+│   │   ├── prescriptions/
+│   │   ├── billing/
+│   │   ├── pharmacy/
+│   │   └── laboratory/
+│   │
+│   ├── hooks/
+│   ├── lib/
+│   ├── services/
+│   ├── types/
+│   ├── constants/
+│   └── middleware.ts
+│
+├── .env.local
+├── next.config.ts
+├── package.json
+└── tsconfig.json
+```
+
+## 4.3 Frontend Responsibilities
+
+- Display information to users.
+- Provide responsive user interfaces.
+- Collect user input.
+- Perform client-side validation.
+- Communicate with backend APIs.
+- Display loading, success, and error states.
+- Manage dashboard navigation.
+- Protect user experience through role-aware navigation.
+
+**Security Note:** Frontend route protection is not a replacement for backend authorization.
+
+## 4.4 Rendering Strategy
+
+The application should use:
+
+- Server Components by default.
+- Client Components only when browser-side interactivity is required.
+- Server-side data fetching where appropriate.
+- Client-side data fetching for interactive features where needed.
+
+---
+
+# 5. Backend Architecture
+
+## 5.1 Backend Pattern
+
+The backend will follow a Modular Monolithic Architecture.
+
+All backend modules will run within one Express application but will maintain separate responsibilities.
+
+This approach keeps the initial project manageable and allows future expansion.
+
+## 5.2 Backend Folder Structure
+
+```text
+server/
+│
+├── src/
+│   │
+│   ├── config/
+│   │   ├── database.ts
+│   │   ├── cors.ts
+│   │   └── environment.ts
+│   │
+│   ├── modules/
+│   │   ├── auth/
+│   │   │   ├── auth.controller.ts
+│   │   │   ├── auth.service.ts
+│   │   │   ├── auth.route.ts
+│   │   │   └── auth.validation.ts
+│   │   │
+│   │   ├── users/
+│   │   ├── patients/
+│   │   ├── doctors/
+│   │   ├── departments/
+│   │   ├── appointments/
+│   │   ├── medical-records/
+│   │   ├── prescriptions/
+│   │   ├── admissions/
+│   │   ├── billing/
+│   │   ├── payments/
+│   │   ├── pharmacy/
+│   │   ├── laboratory/
+│   │   ├── notifications/
+│   │   └── reports/
+│   │
+│   ├── middlewares/
+│   │   ├── auth.middleware.ts
+│   │   ├── role.middleware.ts
+│   │   ├── error.middleware.ts
+│   │   └── validate.middleware.ts
+│   │
+│   ├── utils/
+│   ├── types/
+│   ├── routes/
+│   ├── app.ts
+│   └── server.ts
+│
+├── uploads/
+├── tests/
+├── .env
+├── package.json
+└── tsconfig.json
+```
+
+## 5.3 Backend Layer Responsibilities
+
+### Routes
+
+Define API endpoints and connect them to controllers.
+
+### Controllers
+
+Receive HTTP requests, call services, and return HTTP responses.
+
+### Services
+
+Contain business logic and coordinate operations.
+
+### Models
+
+Define MongoDB document structures using Mongoose.
+
+### Validations
+
+Validate incoming request data.
+
+### Middlewares
+
+Handle authentication, authorization, validation, and error processing.
+
+### Utils
+
+Contain reusable helper functions.
+
+---
+
+# 6. Request-Response Lifecycle
+
+Every normal API request will follow this flow:
+
+```mermaid
+flowchart TD
+    A[Frontend Request]
+    B[Express Router]
+    C[Authentication Middleware]
+    D[Authorization Middleware]
+    E[Validation Middleware]
+    F[Controller]
+    G[Service]
+    H[Database Model]
+    I[(MongoDB)]
+    J[JSON Response]
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+    G --> H
+    H --> I
+    I --> H
+    H --> G
+    G --> F
+    F --> J
+```
+
+## 6.1 Request Processing Steps
+
+1. User performs an action on the frontend.
+2. Frontend sends an HTTP request.
+3. Express router receives the request.
+4. Authentication middleware verifies the user's identity.
+5. Authorization middleware checks the user's permissions.
+6. Validation middleware checks incoming data.
+7. Controller processes the request.
+8. Service executes business logic.
+9. Mongoose interacts with MongoDB.
+10. Backend sends a JSON response.
+11. Frontend displays the result.
+
+If a request fails at any stage, the backend should return an appropriate error response.
+
+---
+
+# 7. Authentication Architecture
+
+## 7.1 Authentication Method
+
+SmartCare will use JWT-based authentication.
+
+JWT will be used to identify authenticated users.
+
+The backend will verify the token before allowing access to protected resources.
+
+## 7.2 Authentication Flow
+
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant F as Frontend
+    participant B as Backend
+    participant D as Database
+
+    U->>F: Enter email and password
+    F->>B: POST /api/v1/auth/login
+    B->>D: Find user
+    D-->>B: User information
+    B->>B: Verify password
+    B->>B: Generate JWT
+    B-->>F: Authentication response
+    F-->>U: Open dashboard
+```
+
+## 7.3 Authorization Flow
+
+1. User sends a request to a protected API.
+2. Backend verifies the JWT.
+3. Backend identifies the user's role.
+4. Backend checks the required permission.
+5. Backend allows or rejects the request.
+
+## 7.4 Security Considerations
+
+- Passwords must be hashed using bcrypt.
+- JWT secrets must be stored in environment variables.
+- Token expiration must be configured.
+- Token storage and transport must follow secure practices.
+- Sensitive routes must have backend authorization.
+- Token refresh and logout behavior must be defined during implementation.
+
+---
+
+# 8. Database Architecture
+
+## 8.1 Database Technology
+
+SmartCare will use MongoDB as its primary database.
+
+Mongoose will be used to define schemas, validate documents, and manage database operations.
+
+## 8.2 Proposed Collections
+
+| Collection | Purpose |
+|---|---|
+| users | Authentication and user accounts |
+| patients | Patient profiles |
+| doctors | Doctor profiles |
+| departments | Hospital departments |
+| appointments | Appointment records |
+| medicalRecords | Patient medical records |
+| prescriptions | Doctor prescriptions |
+| admissions | Patient admission records |
+| rooms | Hospital room information |
+| invoices | Billing information |
+| payments | Payment records |
+| medicines | Medicine information |
+| inventoryMovements | Stock movement history |
+| labTests | Available laboratory tests |
+| labOrders | Patient laboratory orders |
+| labResults | Laboratory results |
+| notifications | User notifications |
+| auditLogs | Important activity history |
+
+## 8.3 Database Relationship Overview
+
+```mermaid
+erDiagram
+    USERS ||--o| PATIENTS : has
+    USERS ||--o| DOCTORS : has
+    DEPARTMENTS ||--o{ DOCTORS : contains
+    PATIENTS ||--o{ APPOINTMENTS : books
+    DOCTORS ||--o{ APPOINTMENTS : attends
+    PATIENTS ||--o{ MEDICAL_RECORDS : owns
+    DOCTORS ||--o{ MEDICAL_RECORDS : creates
+    PATIENTS ||--o{ PRESCRIPTIONS : receives
+    PATIENTS ||--o{ ADMISSIONS : has
+    PATIENTS ||--o{ INVOICES : receives
+    INVOICES ||--o{ PAYMENTS : has
+    PATIENTS ||--o{ LAB_ORDERS : requests
+    LAB_ORDERS ||--o{ LAB_RESULTS : produces
+```
+
+**Note:** This is a conceptual relationship diagram. The final MongoDB schema may use embedded documents or references depending on access patterns and business requirements.
+
+---
+
+# 9. API Architecture
+
+## 9.1 API Style
+
+The backend will expose RESTful APIs.
+
+All API routes should use a common version prefix.
+
+**Base URL:**
+
+```text
+/api/v1
+```
+
+## 9.2 API Module Structure
+
+| Module | Example Endpoint |
+|---|---|
+| Authentication | `/api/v1/auth` |
+| Users | `/api/v1/users` |
+| Patients | `/api/v1/patients` |
+| Doctors | `/api/v1/doctors` |
+| Departments | `/api/v1/departments` |
+| Appointments | `/api/v1/appointments` |
+| Medical Records | `/api/v1/medical-records` |
+| Prescriptions | `/api/v1/prescriptions` |
+| Admissions | `/api/v1/admissions` |
+| Billing | `/api/v1/invoices` |
+| Payments | `/api/v1/payments` |
+| Pharmacy | `/api/v1/medicines` |
+| Laboratory | `/api/v1/laboratory` |
+| Notifications | `/api/v1/notifications` |
+| Reports | `/api/v1/reports` |
+
+Detailed API definitions will be provided in the API Documentation.
+
+---
+
+# 10. External Service Architecture
+
+## 10.1 File Storage
+
+Cloudinary may be used to store:
+
+- Profile images
+- Doctor images
+- Medical documents
+- Other permitted attachments
+
+Sensitive documents must use appropriate access controls.
+
+## 10.2 Email Notifications
+
+Nodemailer may be used with a configured email provider to send:
+
+- Account-related emails
+- Appointment notifications
+- Password reset emails
+- Relevant system notifications
+
+## 10.3 Payment Gateway
+
+A supported payment provider may be integrated for online payments.
+
+The backend must verify payment status using the provider's trusted verification mechanism.
+
+The frontend must never be trusted as the sole source of payment confirmation.
+
+---
+
+# 11. Error Handling Architecture
+
+The backend should use centralized error handling.
+
+## 11.1 Standard Error Response
+
+Example:
+
+```json
+{
+  "success": false,
+  "message": "Validation failed",
+  "errors": [
+    {
+      "field": "email",
+      "message": "Please provide a valid email address"
+    }
+  ]
+}
+```
+
+## 11.2 Common HTTP Status Codes
+
+| Status Code | Meaning |
+|---|---|
+| 200 | OK |
+| 201 | Created |
+| 400 | Bad Request |
+| 401 | Unauthorized |
+| 403 | Forbidden |
+| 404 | Not Found |
+| 409 | Conflict |
+| 422 | Unprocessable Entity |
+| 500 | Internal Server Error |
+
+Error responses must not expose passwords, tokens, database credentials, or sensitive internal details.
+
+---
+
+# 12. Deployment Architecture
+
+## 12.1 Proposed Hosting
+
+| Component | Proposed Platform |
+|---|---|
+| Frontend | Vercel |
+| Backend | Render |
+| Database | MongoDB Atlas |
+| File Storage | Cloudinary |
+| Source Control | GitHub |
+
+These are proposed hosting choices and may be changed based on project requirements.
+
+## 12.2 Deployment Diagram
+
+```mermaid
+flowchart TD
+    U[Users]
+    V[Vercel - Next.js Frontend]
+    R[Render - Express Backend]
+    M[(MongoDB Atlas)]
+    C[Cloudinary]
+    P[Payment Provider]
+    E[Email Provider]
+
+    U --> V
+    V --> R
+    R --> M
+    R --> C
+    R --> P
+    R --> E
+```
+
+## 12.3 Environment Configuration
+
+Frontend environment variables may include:
+
+```env
+NEXT_PUBLIC_API_URL=
+```
+
+Backend environment variables may include:
+
+```env
+PORT=
+NODE_ENV=
+CLIENT_ORIGIN=
+MONGODB_URI=
+JWT_SECRET=
+JWT_EXPIRES_IN=
+CLOUDINARY_CLOUD_NAME=
+CLOUDINARY_API_KEY=
+CLOUDINARY_API_SECRET=
+EMAIL_HOST=
+EMAIL_PORT=
+EMAIL_USER=
+EMAIL_PASSWORD=
+```
+
+Payment-related environment variables should be added only when a payment provider is integrated.
+
+**Important:** Never commit `.env` files or expose private credentials in frontend code or GitHub repositories.
+
+---
+
+# 13. Scalability and Maintainability
+
+The architecture should support future improvements.
+
+### Scalability
+
+- Modular backend structure.
+- Database indexing.
+- Pagination for large datasets.
+- Efficient API queries.
+- External file storage.
+- Caching where appropriate.
+
+### Maintainability
+
+- TypeScript across frontend and backend.
+- Reusable UI components.
+- Shared validation conventions.
+- Consistent API response structure.
+- Centralized error handling.
+- Modular business logic.
+- Clear documentation.
+
+---
+
+# 14. Architecture Decisions
+
+| Decision | Selected Approach | Reason |
+|---|---|---|
+| Frontend Framework | Next.js | Routing and React-based development |
+| Backend Framework | Express.js | Flexible API development |
+| Language | TypeScript | Type safety and maintainability |
+| Database | MongoDB | Flexible document storage |
+| ODM | Mongoose | Schema and model management |
+| API Style | REST API | Simple client-server communication |
+| Architecture | Modular Monolith | Manageable initial development |
+| Authentication | JWT | Token-based authentication |
+| Password Hashing | bcrypt | Secure password storage |
+| Styling | Tailwind CSS | Utility-based styling |
+| UI Components | shadcn/ui | Reusable interface components |
+
+---
+
+# 15. Future Architecture Improvements
+
+Possible future improvements:
+
+- Redis caching.
+- Background job processing.
+- Real-time notifications.
+- WebSocket integration.
+- Advanced audit logging.
+- Automated backup monitoring.
+- Separate services if system scale requires it.
+- Mobile application integration.
+
+These improvements should be introduced only when the actual requirements justify them.
+
+---
+
+# 16. Conclusion
+
+This document defines the proposed technical architecture of the SmartCare Hospital Management System.
+
+The architecture separates presentation, business logic, and data management responsibilities.
+
+It provides a foundation for building a secure, maintainable, and scalable hospital management application.
+
+**Project:** SmartCare Hospital Management System  
+**Tagline:** Smarter Care, Healthier Life.

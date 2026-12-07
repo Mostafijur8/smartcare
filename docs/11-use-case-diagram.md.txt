@@ -1,0 +1,170 @@
+# 11. Use Case Diagram – SmartCare Hospital Management System
+
+## 1. Introduction
+
+The Use Case Diagram represents the interactions between different users (actors) and the SmartCare Hospital Management System.
+
+It describes what each user can do within the system.
+
+## 2. Actors
+
+The system has six primary actors:
+
+| Actor | Description |
+|---|---|
+| Admin | Manages the entire hospital system |
+| Doctor | Manages appointments, consultations and prescriptions |
+| Patient | Books appointments and views medical information |
+| Receptionist | Manages patient registration and appointments |
+| Pharmacist | Manages medicines and prescriptions |
+| Laboratory Staff | Manages lab tests and reports |
+
+## 3. Use Case Diagram
+
+```mermaid
+flowchart TB
+    Admin([Admin])
+    Doctor([Doctor])
+    Patient([Patient])
+    Receptionist([Receptionist])
+    Pharmacist([Pharmacist])
+    LabStaff([Laboratory Staff])
+
+    subgraph System["SmartCare Hospital Management System"]
+        UC1([Login / Logout])
+        UC2([Manage Users])
+        UC3([Manage Doctors])
+        UC4([Manage Departments])
+        UC5([Manage Patients])
+        UC6([Book Appointment])
+        UC7([Manage Appointments])
+        UC8([View Appointments])
+        UC9([Consult Patient])
+        UC10([Manage Medical Records])
+        UC11([Create Prescription])
+        UC12([Manage Medicines])
+        UC13([Process Prescription])
+        UC14([Manage Lab Tests])
+        UC15([Upload Lab Reports])
+        UC16([Manage Admission])
+        UC17([Manage Billing])
+        UC18([Make Payment])
+        UC19([View Reports])
+        UC20([Manage Notifications])
+    end
+
+    Admin --- UC1
+    Doctor --- UC1
+    Patient --- UC1
+    Receptionist --- UC1
+    Pharmacist --- UC1
+    LabStaff --- UC1
+
+    Admin --- UC2
+    Admin --- UC3
+    Admin --- UC4
+    Admin --- UC19
+    Admin --- UC20
+
+    Doctor --- UC8
+    Doctor --- UC9
+    Doctor --- UC10
+    Doctor --- UC11
+
+    Patient --- UC5
+    Patient --- UC6
+    Patient --- UC8
+    Patient --- UC10
+    Patient --- UC18
+
+    Receptionist --- UC5
+    Receptionist --- UC7
+    Receptionist --- UC16
+    Receptionist --- UC17
+
+    Pharmacist --- UC12
+    Pharmacist --- UC13
+
+    LabStaff --- UC14
+    LabStaff --- UC15
+```
+
+## 4. Actor Responsibilities
+
+### 4.1 Admin
+- Login to the admin dashboard.
+- Manage users and their roles.
+- Add, update and remove doctors.
+- Manage hospital departments.
+- View system reports.
+- Manage system notifications.
+
+### 4.2 Doctor
+- Login to the doctor dashboard.
+- View assigned appointments.
+- Consult patients.
+- Create and update medical records.
+- Create prescriptions.
+
+### 4.3 Patient
+- Register and login.
+- View and update personal profile.
+- Book appointments.
+- View appointment status.
+- View medical records.
+- Make payments.
+
+### 4.4 Receptionist
+- Register new patients.
+- Manage patient information.
+- Schedule and manage appointments.
+- Manage patient admission.
+- Generate bills.
+
+### 4.5 Pharmacist
+- Manage medicine information.
+- View prescriptions.
+- Process prescriptions.
+- Update medicine stock.
+
+### 4.6 Laboratory Staff
+- Manage laboratory tests.
+- Receive lab test requests.
+- Upload laboratory reports.
+- Update test status.
+
+## 5. Main Use Case Descriptions
+
+| Use Case | Primary Actor | Description |
+|---|---|---|
+| Login | All Actors | Access the system securely |
+| Manage Users | Admin | Manage system users and roles |
+| Book Appointment | Patient | Request an appointment |
+| Manage Appointments | Receptionist | Schedule and update appointments |
+| Consult Patient | Doctor | Provide medical consultation |
+| Create Prescription | Doctor | Prescribe medicines |
+| Process Prescription | Pharmacist | Process prescribed medicines |
+| Upload Lab Reports | Laboratory Staff | Upload test results |
+| Manage Admission | Receptionist | Manage patient admission |
+| Make Payment | Patient | Pay hospital bills |
+| View Reports | Admin | View hospital reports |
+
+## 6. System Rules
+
+1. Every user must log in before accessing protected features.
+2. Users can access features according to their assigned roles.
+3. Patients can view only their own medical information.
+4. Doctors can access medical information required for their assigned patients.
+5. Only authorized staff can update patient records.
+6. Admin has access to system-level management features.
+7. Payment status must be updated after successful payment verification.
+
+## 7. Conclusion
+
+The Use Case Diagram provides an overview of how different users interact with the SmartCare Hospital Management System.
+
+It helps developers understand user responsibilities and system functionality before starting implementation.
+
+**Project:** SmartCare Hospital Management System  
+**Document:** 11 – Use Case Diagram  
+**Status:** Initial Design Draft

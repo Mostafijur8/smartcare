@@ -1,0 +1,471 @@
+# 13 – Workflow Diagrams
+
+# SmartCare – Hospital Management System
+
+**Project Name:** SmartCare  
+**Project Type:** Hospital Management System  
+**Diagram Type:** Workflow Diagram  
+**Frontend:** Next.js  
+**Backend:** Node.js + Express.js  
+**Database:** MongoDB + Mongoose
+
+---
+
+# 1. Workflow Overview
+
+SmartCare-এর Workflow Diagram ব্যবহার করে System-এর বিভিন্ন কার্যক্রম এবং User-এর কাজের ধাপগুলো বোঝানো হবে।
+
+প্রধান Workflow:
+
+1. User Registration & Login
+2. Patient Appointment Booking
+3. Appointment Management
+4. Doctor Consultation
+5. Medical Record Management
+6. Prescription Management
+7. Hospital Admission & Discharge
+8. Laboratory Test Management
+9. Pharmacy Management
+10. Billing & Payment
+11. Admin Management
+
+---
+
+# 2. User Registration & Login Workflow
+
+User কীভাবে SmartCare-এ Register এবং Login করবে।
+
+```mermaid
+flowchart TD
+    A([Start]) --> B[Open SmartCare]
+    B --> C{Already Registered?}
+
+    C -->|No| D[Create Account]
+    D --> E[Enter User Information]
+    E --> F[Validate Information]
+    F --> G{Valid Information?}
+
+    G -->|No| E
+    G -->|Yes| H[Save User Account]
+
+    C -->|Yes| I[Enter Email and Password]
+    H --> I
+
+    I --> J[Verify Credentials]
+    J --> K{Credentials Valid?}
+
+    K -->|No| L[Show Error Message]
+    L --> I
+
+    K -->|Yes| M[Generate Authentication Token]
+    M --> N[Redirect to Role-Based Dashboard]
+    N --> O([End])
+```
+
+### Workflow Steps
+
+1. User SmartCare Website Open করবে।
+2. নতুন User হলে Register করবে।
+3. Existing User হলে Login করবে।
+4. Backend Credentials Verify করবে।
+5. Valid হলে Authentication Token তৈরি হবে।
+6. User-এর Role অনুযায়ী Dashboard Open হবে।
+
+---
+
+# 3. Patient Appointment Booking Workflow
+
+Patient কীভাবে Doctor-এর Appointment Book করবে।
+
+```mermaid
+flowchart TD
+    A([Start]) --> B[Patient Login]
+    B --> C[Open Appointment Page]
+    C --> D[Select Department]
+    D --> E[Select Doctor]
+    E --> F[Select Available Date]
+    F --> G[Select Time Slot]
+    G --> H[Enter Appointment Details]
+    H --> I[Submit Appointment Request]
+    I --> J[Validate Availability]
+
+    J --> K{Slot Available?}
+
+    K -->|No| L[Show Alternative Slots]
+    L --> F
+
+    K -->|Yes| M[Create Appointment]
+    M --> N[Notify Receptionist]
+    N --> O[Show Booking Confirmation]
+    O --> P([End])
+```
+
+### Workflow Steps
+
+1. Patient Login করবে।
+2. Department Select করবে।
+3. Doctor Select করবে।
+4. Available Date এবং Time Slot Select করবে।
+5. Appointment Request Submit করবে।
+6. Backend Availability Check করবে।
+7. Available হলে Appointment Create হবে।
+8. Receptionist Notification পাবে।
+
+---
+
+# 4. Appointment Management Workflow
+
+Receptionist কীভাবে Appointment Manage করবে।
+
+```mermaid
+flowchart TD
+    A([Start]) --> B[Receptionist Login]
+    B --> C[Open Appointment Management]
+    C --> D[View Appointment Requests]
+    D --> E{Select Appointment}
+    E --> F{Approve or Reject?}
+
+    F -->|Approve| G[Confirm Appointment]
+    F -->|Reject| H[Reject Appointment]
+
+    G --> I[Update Appointment Status]
+    H --> I
+
+    I --> J[Notify Patient]
+    J --> K([End])
+```
+
+### Appointment Status
+
+- Pending
+- Confirmed
+- Completed
+- Cancelled
+- Rejected
+
+---
+
+# 5. Doctor Consultation Workflow
+
+Doctor কীভাবে Patient-এর Consultation পরিচালনা করবে।
+
+```mermaid
+flowchart TD
+    A([Start]) --> B[Doctor Login]
+    B --> C[Open Doctor Dashboard]
+    C --> D[View Today's Appointments]
+    D --> E[Select Patient]
+    E --> F[View Patient History]
+    F --> G[Examine Patient]
+    G --> H[Enter Diagnosis]
+    H --> I[Create Medical Record]
+    I --> J{Prescription Required?}
+
+    J -->|Yes| K[Create Prescription]
+    J -->|No| L[Save Consultation]
+
+    K --> L
+    L --> M[Mark Appointment Completed]
+    M --> N[Notify Patient]
+    N --> O([End])
+```
+
+### Workflow Steps
+
+1. Doctor Login করবে।
+2. Today's Appointment দেখবে।
+3. Patient Select করবে।
+4. Previous Medical History দেখবে।
+5. Consultation এবং Diagnosis করবে।
+6. Medical Record তৈরি করবে।
+7. প্রয়োজন হলে Prescription তৈরি করবে।
+8. Appointment Completed করবে।
+
+---
+
+# 6. Medical Record Management Workflow
+
+```mermaid
+flowchart TD
+    A([Start]) --> B[Doctor Login]
+    B --> C[Select Patient]
+    C --> D[View Existing Medical Records]
+    D --> E[Create New Record]
+    E --> F[Enter Diagnosis and Notes]
+    F --> G[Validate Information]
+    G --> H{Valid?}
+
+    H -->|No| F
+    H -->|Yes| I[Save Medical Record]
+    I --> J[Update Patient History]
+    J --> K([End])
+```
+
+### Important Rules
+
+- শুধু Authorized Doctor Medical Record তৈরি বা Update করতে পারবে।
+- Patient নিজের অনুমোদিত Medical History দেখতে পারবে।
+- Medical Record-এর পরিবর্তন Audit Log-এ সংরক্ষণ করা উচিত।
+
+---
+
+# 7. Prescription Management Workflow
+
+```mermaid
+flowchart TD
+    A([Start]) --> B[Doctor Login]
+    B --> C[Select Patient]
+    C --> D[Open Consultation]
+    D --> E[Create Prescription]
+    E --> F[Select Medicine]
+    F --> G[Enter Dosage]
+    G --> H[Enter Frequency and Duration]
+    H --> I[Review Prescription]
+    I --> J{Information Correct?}
+
+    J -->|No| F
+    J -->|Yes| K[Save Prescription]
+    K --> L[Make Prescription Available to Patient]
+    L --> M([End])
+```
+
+### Prescription Information
+
+- Medicine Name
+- Dosage
+- Frequency
+- Duration
+- Instructions
+
+---
+
+# 8. Hospital Admission & Discharge Workflow
+
+```mermaid
+flowchart TD
+    A([Start]) --> B[Receptionist Login]
+    B --> C[Select Patient]
+    C --> D[Create Admission Request]
+    D --> E[Check Room Availability]
+    E --> F{Room Available?}
+
+    F -->|No| G[Show Available Alternatives]
+    G --> E
+
+    F -->|Yes| H[Assign Room and Bed]
+    H --> I[Save Admission]
+    I --> J[Update Admission Status]
+    J --> K[Patient Receives Treatment]
+    K --> L[Doctor Recommends Discharge]
+    L --> M[Prepare Final Bill]
+    M --> N[Complete Discharge]
+    N --> O[Update Room and Bed Availability]
+    O --> P([End])
+```
+
+### Admission Status
+
+- Pending
+- Admitted
+- Discharged
+- Cancelled
+
+---
+
+# 9. Laboratory Test Management Workflow
+
+```mermaid
+flowchart TD
+    A([Start]) --> B[Doctor Login]
+    B --> C[Select Patient]
+    C --> D[Create Lab Test Order]
+    D --> E[Select Required Tests]
+    E --> F[Submit Lab Order]
+    F --> G[Laboratory Staff Receives Order]
+    G --> H[Perform Laboratory Test]
+    H --> I[Enter Test Results]
+    I --> J[Review Report]
+    J --> K[Publish Lab Report]
+    K --> L[Notify Doctor and Patient]
+    L --> M([End])
+```
+
+### Lab Order Status
+
+- Pending
+- Processing
+- Completed
+- Cancelled
+
+---
+
+# 10. Pharmacy Management Workflow
+
+```mermaid
+flowchart TD
+    A([Start]) --> B[Pharmacist Login]
+    B --> C[View Prescription]
+    C --> D[Check Medicine Availability]
+    D --> E{Medicine Available?}
+
+    E -->|No| F[Show Out of Stock]
+    F --> G[Notify Relevant Staff]
+
+    E -->|Yes| H[Verify Prescription]
+    H --> I[Prepare Medicine]
+    I --> J[Calculate Total Price]
+    J --> K[Generate Pharmacy Bill]
+    K --> L[Update Medicine Stock]
+    L --> M[Complete Medicine Delivery]
+    M --> N([End])
+```
+
+### Important Rules
+
+- Prescription যাচাই ছাড়া Medicine Dispense করা যাবে না।
+- Stock Quantity Update করতে হবে।
+- Expired Medicine Dispense করা যাবে না।
+- Medicine Stock History সংরক্ষণ করতে হবে।
+
+---
+
+# 11. Billing & Payment Workflow
+
+```mermaid
+flowchart TD
+    A([Start]) --> B[Create Patient Bill]
+    B --> C[Add Service Charges]
+    C --> D[Calculate Total Amount]
+    D --> E[Apply Discount if Approved]
+    E --> F[Calculate Payable Amount]
+    F --> G[Select Payment Method]
+    G --> H[Process Payment]
+    H --> I{Payment Successful?}
+
+    I -->|No| J[Show Payment Error]
+    J --> G
+
+    I -->|Yes| K[Save Payment Transaction]
+    K --> L[Update Bill Status]
+    L --> M[Generate Payment Receipt]
+    M --> N([End])
+```
+
+### Payment Methods
+
+- Cash
+- Card
+- Online Payment
+
+### Bill Status
+
+- Pending
+- Partially Paid
+- Paid
+- Refunded
+
+---
+
+# 12. Admin Management Workflow
+
+```mermaid
+flowchart TD
+    A([Start]) --> B[Admin Login]
+    B --> C[Open Admin Dashboard]
+    C --> D[View System Statistics]
+    D --> E[Manage Users]
+    E --> F[Manage Doctors]
+    F --> G[Manage Patients]
+    G --> H[Manage Departments]
+    H --> I[Manage Appointments]
+    I --> J[Manage Services and Reports]
+    J --> K[Review System Activity]
+    K --> L([End])
+```
+
+### Admin Responsibilities
+
+- User Management
+- Role Management
+- Doctor Management
+- Patient Management
+- Department Management
+- Appointment Monitoring
+- Billing Monitoring
+- System Reports
+- System Settings
+
+---
+
+# 13. Role-Based Workflow Summary
+
+| Role | Main Responsibilities |
+|---|---|
+| Admin | Full System Management |
+| Doctor | Consultation, Diagnosis, Prescription |
+| Patient | Appointment, Medical History, Payment |
+| Receptionist | Appointment, Admission, Patient Registration |
+| Pharmacist | Prescription Verification, Medicine Management |
+| Laboratory Staff | Lab Orders, Test Results, Reports |
+
+---
+
+# 14. General System Workflow
+
+SmartCare-এর Overall System Workflow:
+
+```mermaid
+flowchart TD
+    A([Start]) --> B[User Opens SmartCare]
+    B --> C[Register or Login]
+    C --> D[Authentication]
+    D --> E[Role Verification]
+    E --> F[Role-Based Dashboard]
+    F --> G{Select Service}
+
+    G -->|Appointment| H[Appointment Management]
+    G -->|Medical| I[Medical Records]
+    G -->|Laboratory| J[Laboratory Management]
+    G -->|Pharmacy| K[Pharmacy Management]
+    G -->|Billing| L[Billing and Payment]
+
+    H --> M[Database Update]
+    I --> M
+    J --> M
+    K --> M
+    L --> M
+
+    M --> N[Send Notification]
+    N --> O([End])
+```
+
+---
+
+# 15. Workflow Security Rules
+
+1. Authentication ছাড়া Protected Dashboard Access করা যাবে না।
+2. Role অনুযায়ী Permission যাচাই করতে হবে।
+3. Doctor শুধু অনুমোদিত Patient-এর Medical Record Access করতে পারবে।
+4. Patient অন্য Patient-এর Private Information দেখতে পারবে না।
+5. Pharmacist Prescription যাচাই করে Medicine Dispense করবে।
+6. Laboratory Staff অনুমোদিত Lab Order-এর Result Update করবে।
+7. Payment Transaction Server-Side Verify করতে হবে।
+8. Sensitive Operations-এর Audit Log রাখতে হবে।
+9. Unauthorized API Request Reject করতে হবে।
+10. Medical Data নিরাপদভাবে সংরক্ষণ ও Access করতে হবে।
+
+---
+
+# 16. Final Notes
+
+এই Workflow Diagram-গুলো SmartCare-এর প্রাথমিক System Workflow বোঝানোর জন্য তৈরি করা হয়েছে।
+
+Development-এর সময় বাস্তব Requirements অনুযায়ী Workflow পরিবর্তন বা উন্নত করা যেতে পারে।
+
+প্রতিটি Workflow-এর Backend API, Frontend UI এবং Database Operation-এর সঙ্গে সামঞ্জস্য থাকতে হবে।
+
+**Previous Document:** 12 – ERD Database Diagram
+
+**Next Document:** 14 – User Manual
+
+**Project:** SmartCare – Hospital Management System

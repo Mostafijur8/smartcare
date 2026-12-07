@@ -1,0 +1,426 @@
+# 12 – ERD Database Diagram
+
+# SmartCare – Hospital Management System
+
+**Project Name:** SmartCare  
+**Project Type:** Hospital Management System  
+**Database:** MongoDB  
+**ODM:** Mongoose  
+**Diagram Type:** Entity Relationship Diagram (ERD)
+
+---
+
+# 1. Database Overview
+
+SmartCare-এর Database এমনভাবে Design করা হবে, যাতে Hospital-এর বিভিন্ন কার্যক্রম সহজে পরিচালনা করা যায়।
+
+প্রধান Database Entity:
+
+1. User
+2. Patient
+3. Doctor
+4. Department
+5. Appointment
+6. MedicalRecord
+7. Prescription
+8. PrescriptionItem
+9. Admission
+10. Bill
+11. Payment
+12. Medicine
+13. Pharmacy
+14. LabTest
+15. LabOrder
+16. Notification
+
+---
+
+# 2. Entity Relationship Diagram (ERD)
+
+নিচের ER Diagram-এ SmartCare-এর প্রধান Entity এবং তাদের Relationships দেখানো হয়েছে।
+
+```mermaid
+erDiagram
+
+    USER ||--o| PATIENT : has
+    USER ||--o| DOCTOR : has
+
+    DEPARTMENT ||--o{ DOCTOR : contains
+
+    PATIENT ||--o{ APPOINTMENT : books
+    DOCTOR ||--o{ APPOINTMENT : attends
+
+    PATIENT ||--o{ MEDICAL_RECORD : owns
+    DOCTOR ||--o{ MEDICAL_RECORD : creates
+
+    APPOINTMENT ||--o| MEDICAL_RECORD : generates
+
+    PATIENT ||--o{ PRESCRIPTION : receives
+    DOCTOR ||--o{ PRESCRIPTION : writes
+
+    PRESCRIPTION ||--|{ PRESCRIPTION_ITEM : contains
+    MEDICINE ||--o{ PRESCRIPTION_ITEM : included_in
+
+    PATIENT ||--o{ ADMISSION : has
+    DOCTOR ||--o{ ADMISSION : supervises
+
+    PATIENT ||--o{ BILL : receives
+    BILL ||--o{ PAYMENT : has
+
+    PATIENT ||--o{ LAB_ORDER : requests
+    DOCTOR ||--o{ LAB_ORDER : orders
+    LAB_ORDER ||--|{ LAB_ORDER_ITEM : contains
+    LAB_TEST ||--o{ LAB_ORDER_ITEM : included_in
+
+    USER ||--o{ NOTIFICATION : receives
+```
+
+---
+
+# 3. Entity Details
+
+## 3.1 User
+
+সিস্টেমের সব ধরনের User-এর Authentication এবং Basic Information সংরক্ষণ করবে।
+
+| Field | Type | Description |
+|---|---|---|
+| _id | ObjectId | Primary ID |
+| name | String | User Name |
+| email | String | Email Address |
+| password | String | Hashed Password |
+| phone | String | Phone Number |
+| role | String | User Role |
+| status | String | Active / Inactive |
+| createdAt | Date | Account Creation Date |
+| updatedAt | Date | Last Update |
+
+**User Roles:**
+
+- Admin
+- Doctor
+- Patient
+- Receptionist
+- Pharmacist
+- Laboratory Staff
+
+## 3.2 Patient
+
+Patient-এর Personal এবং Medical Information সংরক্ষণ করবে।
+
+| Field | Type | Description |
+|---|---|---|
+| _id | ObjectId | Patient ID |
+| userId | ObjectId | Reference to User |
+| dateOfBirth | Date | Date of Birth |
+| gender | String | Gender |
+| bloodGroup | String | Blood Group |
+| address | String | Address |
+| emergencyContact | String | Emergency Contact |
+
+## 3.3 Doctor
+
+Doctor-এর Professional Information সংরক্ষণ করবে।
+
+| Field | Type | Description |
+|---|---|---|
+| _id | ObjectId | Doctor ID |
+| userId | ObjectId | Reference to User |
+| departmentId | ObjectId | Reference to Department |
+| specialization | String | Specialization |
+| qualification | String | Qualification |
+| experience | Number | Years of Experience |
+| consultationFee | Number | Consultation Fee |
+| availability | Array | Available Schedule |
+
+## 3.4 Department
+
+Hospital-এর বিভিন্ন Department-এর Information রাখবে।
+
+| Field | Type | Description |
+|---|---|---|
+| _id | ObjectId | Department ID |
+| name | String | Department Name |
+| description | String | Description |
+| status | String | Active / Inactive |
+
+## 3.5 Appointment
+
+Patient এবং Doctor-এর Appointment Information রাখবে।
+
+| Field | Type | Description |
+|---|---|---|
+| _id | ObjectId | Appointment ID |
+| patientId | ObjectId | Reference to Patient |
+| doctorId | ObjectId | Reference to Doctor |
+| appointmentDate | Date | Appointment Date |
+| timeSlot | String | Appointment Time |
+| reason | String | Appointment Reason |
+| status | String | Pending / Confirmed / Completed / Cancelled |
+
+## 3.6 MedicalRecord
+
+Patient-এর Medical History এবং Diagnosis সংরক্ষণ করবে।
+
+| Field | Type | Description |
+|---|---|---|
+| _id | ObjectId | Record ID |
+| patientId | ObjectId | Reference to Patient |
+| doctorId | ObjectId | Reference to Doctor |
+| appointmentId | ObjectId | Reference to Appointment |
+| diagnosis | String | Diagnosis |
+| symptoms | Array | Symptoms |
+| notes | String | Medical Notes |
+| recordDate | Date | Record Date |
+
+## 3.7 Prescription
+
+Doctor কর্তৃক তৈরি Prescription সংরক্ষণ করবে।
+
+| Field | Type | Description |
+|---|---|---|
+| _id | ObjectId | Prescription ID |
+| patientId | ObjectId | Reference to Patient |
+| doctorId | ObjectId | Reference to Doctor |
+| medicalRecordId | ObjectId | Reference to MedicalRecord |
+| instructions | String | Instructions |
+| createdAt | Date | Creation Date |
+
+## 3.8 PrescriptionItem
+
+একটি Prescription-এর অধীনে একাধিক Medicine রাখা যাবে।
+
+| Field | Type | Description |
+|---|---|---|
+| _id | ObjectId | Item ID |
+| prescriptionId | ObjectId | Reference to Prescription |
+| medicineId | ObjectId | Reference to Medicine |
+| dosage | String | Medicine Dosage |
+| frequency | String | Frequency |
+| duration | String | Duration |
+
+## 3.9 Admission
+
+Hospital-এ Patient ভর্তি এবং Discharge-এর Information রাখবে।
+
+| Field | Type | Description |
+|---|---|---|
+| _id | ObjectId | Admission ID |
+| patientId | ObjectId | Reference to Patient |
+| doctorId | ObjectId | Reference to Doctor |
+| admissionDate | Date | Admission Date |
+| dischargeDate | Date | Discharge Date |
+| roomNumber | String | Room Number |
+| status | String | Admitted / Discharged |
+
+## 3.10 Bill
+
+Patient-এর বিভিন্ন Service-এর Bill সংরক্ষণ করবে।
+
+| Field | Type | Description |
+|---|---|---|
+| _id | ObjectId | Bill ID |
+| patientId | ObjectId | Reference to Patient |
+| totalAmount | Number | Total Amount |
+| discount | Number | Discount |
+| payableAmount | Number | Payable Amount |
+| status | String | Pending / Partially Paid / Paid |
+| createdAt | Date | Bill Date |
+
+## 3.11 Payment
+
+Bill-এর Payment Transaction সংরক্ষণ করবে।
+
+| Field | Type | Description |
+|---|---|---|
+| _id | ObjectId | Payment ID |
+| billId | ObjectId | Reference to Bill |
+| amount | Number | Payment Amount |
+| method | String | Cash / Card / Online |
+| transactionId | String | Transaction ID |
+| status | String | Pending / Success / Failed |
+| paidAt | Date | Payment Date |
+
+## 3.12 Medicine
+
+Pharmacy-এর Medicine Information সংরক্ষণ করবে।
+
+| Field | Type | Description |
+|---|---|---|
+| _id | ObjectId | Medicine ID |
+| name | String | Medicine Name |
+| category | String | Category |
+| manufacturer | String | Manufacturer |
+| unitPrice | Number | Unit Price |
+| stockQuantity | Number | Available Stock |
+| expiryDate | Date | Expiry Date |
+
+## 3.13 LabTest
+
+Hospital-এর Laboratory Test-এর Information রাখবে।
+
+| Field | Type | Description |
+|---|---|---|
+| _id | ObjectId | Lab Test ID |
+| name | String | Test Name |
+| description | String | Description |
+| price | Number | Test Price |
+| status | String | Active / Inactive |
+
+## 3.14 LabOrder
+
+Patient-এর Laboratory Test Order সংরক্ষণ করবে।
+
+| Field | Type | Description |
+|---|---|---|
+| _id | ObjectId | Lab Order ID |
+| patientId | ObjectId | Reference to Patient |
+| doctorId | ObjectId | Reference to Doctor |
+| status | String | Pending / Processing / Completed |
+| orderedAt | Date | Order Date |
+
+## 3.15 LabOrderItem
+
+একটি Lab Order-এর অধীনে একাধিক Test রাখা যাবে।
+
+| Field | Type | Description |
+|---|---|---|
+| _id | ObjectId | Item ID |
+| labOrderId | ObjectId | Reference to LabOrder |
+| labTestId | ObjectId | Reference to LabTest |
+| result | String | Test Result |
+| reportUrl | String | Report File URL |
+
+## 3.16 Notification
+
+User-দের Notification সংরক্ষণ করবে।
+
+| Field | Type | Description |
+|---|---|---|
+| _id | ObjectId | Notification ID |
+| userId | ObjectId | Reference to User |
+| title | String | Notification Title |
+| message | String | Notification Message |
+| isRead | Boolean | Read Status |
+| createdAt | Date | Creation Date |
+
+---
+
+# 4. Relationship Summary
+
+| Relationship | Type |
+|---|---|
+| User → Patient | One-to-One (Optional) |
+| User → Doctor | One-to-One (Optional) |
+| Department → Doctor | One-to-Many |
+| Patient → Appointment | One-to-Many |
+| Doctor → Appointment | One-to-Many |
+| Patient → MedicalRecord | One-to-Many |
+| Doctor → MedicalRecord | One-to-Many |
+| Patient → Prescription | One-to-Many |
+| Doctor → Prescription | One-to-Many |
+| Prescription → PrescriptionItem | One-to-Many |
+| Medicine → PrescriptionItem | One-to-Many |
+| Patient → Admission | One-to-Many |
+| Patient → Bill | One-to-Many |
+| Bill → Payment | One-to-Many |
+| Patient → LabOrder | One-to-Many |
+| LabOrder → LabOrderItem | One-to-Many |
+| LabTest → LabOrderItem | One-to-Many |
+| User → Notification | One-to-Many |
+
+---
+
+# 5. Important Database Rules
+
+1. প্রতিটি Entity-এর জন্য Unique `_id` থাকবে।
+2. Password কখনো Plain Text হিসেবে Save করা যাবে না।
+3. Patient এবং Doctor-এর Account-এর সঙ্গে User-এর Reference থাকবে।
+4. Appointment-এর Patient ও Doctor Reference Valid হতে হবে।
+5. Prescription-এর সঙ্গে Doctor এবং Patient-এর Reference থাকবে।
+6. একটি Bill-এর একাধিক Payment থাকতে পারবে।
+7. Medicine-এর Stock Update সঠিকভাবে করতে হবে।
+8. Laboratory Report শুধু অনুমোদিত Staff তৈরি বা Update করতে পারবে।
+9. Medical Record শুধু অনুমোদিত User Access করতে পারবে।
+10. প্রয়োজন অনুযায়ী Database Index তৈরি করতে হবে।
+
+---
+
+# 6. MongoDB Database Design Notes
+
+SmartCare MongoDB এবং Mongoose ব্যবহার করবে।
+
+MongoDB Relational Database নয়। এখানে SQL Foreign Key-এর পরিবর্তে ObjectId Reference (`ref`) ব্যবহার করা হবে।
+
+উদাহরণ:
+
+```javascript
+const appointmentSchema = new mongoose.Schema({
+  patientId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "Patient",
+    required: true,
+  },
+
+  doctorId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "Doctor",
+    required: true,
+  },
+
+  appointmentDate: {
+    type: Date,
+    required: true,
+  },
+
+  status: {
+    type: String,
+    enum: ["pending", "confirmed", "completed", "cancelled"],
+    default: "pending",
+  },
+});
+```
+
+---
+
+# 7. Security Considerations
+
+- Role-Based Access Control (RBAC) ব্যবহার করতে হবে।
+- Patient-এর Medical Records সুরক্ষিত রাখতে হবে।
+- Password Hashing-এর জন্য bcrypt ব্যবহার করতে হবে।
+- JWT Authentication ব্যবহার করতে হবে।
+- API Validation এবং Error Handling থাকতে হবে।
+- Sensitive Data শুধু অনুমোদিত User দেখতে পারবে।
+- Payment-এর Sensitive Information নিজস্ব Database-এ Plain Text হিসেবে রাখা যাবে না।
+- Database Backup এবং Recovery Plan রাখতে হবে।
+
+---
+
+# 8. Future Improvements
+
+প্রয়োজন অনুযায়ী ভবিষ্যতে নিচের Entity যুক্ত করা যেতে পারে:
+
+- Room
+- Bed
+- Nurse
+- Staff
+- Inventory
+- MedicinePurchase
+- MedicineSupplier
+- Refund
+- Insurance
+- AuditLog
+
+---
+
+# 9. Final Notes
+
+এই ERD হলো SmartCare-এর প্রাথমিক Database Design।
+
+Development-এর সময় Requirements অনুযায়ী Entity, Fields এবং Relationships পরিবর্তন হতে পারে।
+
+Coding শুরু করার আগে ERD, Database Schema এবং API Structure যাচাই করে নিতে হবে।
+
+**Next Step:** 13 – Workflow Diagrams
+
+**Project:** SmartCare – Hospital Management System

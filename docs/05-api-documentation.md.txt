@@ -1,0 +1,973 @@
+# SmartCare Hospital Management System
+## REST API Documentation
+
+**Project Name:** SmartCare  
+**API Style:** REST API  
+**API Version:** v1  
+**Backend:** Node.js, Express.js, TypeScript  
+**Database:** MongoDB  
+**Document Version:** 1.0  
+**Status:** Proposed
+
+---
+
+# 1. Introduction
+
+## 1.1 Purpose
+
+This document defines the proposed REST API endpoints for the SmartCare Hospital Management System.
+
+It describes:
+
+- API base URL.
+- HTTP methods.
+- Request parameters.
+- Request body.
+- Response format.
+- Authentication requirements.
+- Role-based permissions.
+- Error handling.
+- API modules.
+
+## 1.2 Base URL
+
+Development:
+
+```text
+http://localhost:5000/api/v1
+```
+
+Production:
+
+```text
+https://your-backend-domain.com/api/v1
+```
+
+The production URL must be replaced with the actual deployed backend URL.
+
+## 1.3 Content Type
+
+Most API requests and responses will use:
+
+```http
+Content-Type: application/json
+```
+
+File upload endpoints may use:
+
+```http
+Content-Type: multipart/form-data
+```
+
+## 1.4 HTTP Methods
+
+| Method | Purpose |
+|---|---|
+| GET | Retrieve data |
+| POST | Create new data or perform an action |
+| PATCH | Partially update existing data |
+| PUT | Replace an existing resource |
+| DELETE | Delete a resource where permitted |
+
+---
+
+# 2. Authentication and Authorization
+
+## 2.1 Authentication
+
+Protected endpoints require a valid authentication token.
+
+If using Bearer Token authentication, requests should include:
+
+```http
+Authorization: Bearer YOUR_ACCESS_TOKEN
+```
+
+The exact token transport and storage strategy must be configured securely during implementation.
+
+## 2.2 User Roles
+
+The system supports these roles:
+
+```text
+admin
+doctor
+patient
+receptionist
+pharmacist
+laboratory
+```
+
+## 2.3 Authorization Rules
+
+- Admin can access authorized administrative endpoints.
+- Doctors can access assigned patient and clinical information.
+- Patients can access their own information.
+- Receptionists can manage authorized patient, appointment, admission, and billing operations.
+- Pharmacists can manage authorized pharmacy operations.
+- Laboratory staff can manage authorized laboratory operations.
+
+Backend authorization must be enforced for every protected endpoint.
+
+---
+
+# 3. Standard API Response Format
+
+## 3.1 Success Response
+
+```json
+{
+  "success": true,
+  "message": "Data retrieved successfully",
+  "data": {}
+}
+```
+
+## 3.2 Collection Response
+
+```json
+{
+  "success": true,
+  "message": "Patients retrieved successfully",
+  "data": [],
+  "pagination": {
+    "page": 1,
+    "limit": 10,
+    "total": 100,
+    "totalPages": 10
+  }
+}
+```
+
+## 3.3 Error Response
+
+```json
+{
+  "success": false,
+  "message": "Validation failed",
+  "errors": [
+    {
+      "field": "email",
+      "message": "Please provide a valid email"
+    }
+  ]
+}
+```
+
+---
+
+# 4. Authentication APIs
+
+**Base Path:** `/auth`
+
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| POST | `/auth/register` | Register a patient | Public |
+| POST | `/auth/login` | User login | Public |
+| POST | `/auth/logout` | User logout | Authenticated |
+| GET | `/auth/me` | Get current user | Authenticated |
+| POST | `/auth/forgot-password` | Request password reset | Public |
+| POST | `/auth/reset-password` | Reset password | Public with valid reset token |
+| PATCH | `/auth/change-password` | Change password | Authenticated |
+
+## 4.1 Patient Registration
+
+**Endpoint:**
+
+```http
+POST /api/v1/auth/register
+```
+
+**Request Body:**
+
+```json
+{
+  "name": "Rahim Ahmed",
+  "email": "rahim@example.com",
+  "phone": "01700000000",
+  "password": "StrongPassword123"
+}
+```
+
+**Success Response:**
+
+```json
+{
+  "success": true,
+  "message": "Registration successful",
+  "data": {
+    "user": {
+      "id": "USER_ID",
+      "name": "Rahim Ahmed",
+      "email": "rahim@example.com",
+      "role": "patient"
+    }
+  }
+}
+```
+
+The public registration endpoint must not allow users to assign themselves privileged roles such as Admin or Doctor.
+
+## 4.2 Login
+
+**Endpoint:**
+
+```http
+POST /api/v1/auth/login
+```
+
+**Request Body:**
+
+```json
+{
+  "email": "rahim@example.com",
+  "password": "StrongPassword123"
+}
+```
+
+**Success Response:**
+
+```json
+{
+  "success": true,
+  "message": "Login successful",
+  "data": {
+    "user": {
+      "id": "USER_ID",
+      "name": "Rahim Ahmed",
+      "email": "rahim@example.com",
+      "role": "patient"
+    },
+    "accessToken": "JWT_ACCESS_TOKEN"
+  }
+}
+```
+
+**Note:** If secure HTTP-only cookies are used, the token should be delivered through the configured cookie mechanism instead of exposing it in the response body.
+
+---
+
+# 5. User Management APIs
+
+**Base Path:** `/users`
+
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| GET | `/users` | Get all users | Admin |
+| GET | `/users/:id` | Get user details | Admin / Authorized User |
+| POST | `/users` | Create staff account | Admin |
+| PATCH | `/users/:id` | Update user | Admin |
+| PATCH | `/users/:id/status` | Activate or deactivate account | Admin |
+| DELETE | `/users/:id` | Delete account where permitted | Admin |
+
+## 5.1 Get All Users
+
+```http
+GET /api/v1/users?page=1&limit=10&role=doctor
+```
+
+**Query Parameters:**
+
+| Parameter | Description |
+|---|---|
+| page | Page number |
+| limit | Number of records |
+| role | Filter by role |
+| search | Search by name or email |
+| isActive | Filter account status |
+
+**Access:** Admin
+
+---
+
+# 6. Patient Management APIs
+
+**Base Path:** `/patients`
+
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| GET | `/patients` | Get patient list | Admin / Doctor / Receptionist |
+| GET | `/patients/:id` | Get patient details | Authorized Users |
+| POST | `/patients` | Create patient | Admin / Receptionist |
+| PATCH | `/patients/:id` | Update patient | Authorized Users |
+| GET | `/patients/:id/appointments` | Get patient appointments | Authorized Users |
+| GET | `/patients/:id/medical-records` | Get medical history | Authorized Users |
+| GET | `/patients/:id/prescriptions` | Get prescriptions | Authorized Users |
+| GET | `/patients/:id/invoices` | Get invoices | Authorized Users |
+
+## 6.1 Create Patient
+
+```http
+POST /api/v1/patients
+```
+
+**Request Body:**
+
+```json
+{
+  "name": "Rahim Ahmed",
+  "email": "rahim@example.com",
+  "phone": "01700000000",
+  "dateOfBirth": "2000-05-15",
+  "gender": "male",
+  "bloodGroup": "B+",
+  "address": "Rangpur, Bangladesh"
+}
+```
+
+**Success Response:**
+
+```json
+{
+  "success": true,
+  "message": "Patient created successfully",
+  "data": {
+    "patientId": "PAT-1001",
+    "name": "Rahim Ahmed"
+  }
+}
+```
+
+The backend must define whether patient creation also creates a linked user account.
+
+---
+
+# 7. Doctor Management APIs
+
+**Base Path:** `/doctors`
+
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| GET | `/doctors` | Get all doctors | Public |
+| GET | `/doctors/:id` | Get doctor details | Public |
+| POST | `/doctors` | Create doctor | Admin |
+| PATCH | `/doctors/:id` | Update doctor | Admin / Authorized Doctor |
+| DELETE | `/doctors/:id` | Deactivate doctor | Admin |
+| GET | `/doctors/:id/appointments` | Get doctor appointments | Admin / Doctor |
+| GET | `/doctors/:id/availability` | Get doctor availability | Public |
+
+## 7.1 Search Doctors
+
+```http
+GET /api/v1/doctors?search=cardiology&departmentId=DEPARTMENT_ID
+```
+
+**Query Parameters:**
+
+- `search`
+- `departmentId`
+- `specialization`
+- `page`
+- `limit`
+
+---
+
+# 8. Department Management APIs
+
+**Base Path:** `/departments`
+
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| GET | `/departments` | Get all departments | Public |
+| GET | `/departments/:id` | Get department details | Public |
+| POST | `/departments` | Create department | Admin |
+| PATCH | `/departments/:id` | Update department | Admin |
+| DELETE | `/departments/:id` | Deactivate department | Admin |
+
+---
+
+# 9. Appointment Management APIs
+
+**Base Path:** `/appointments`
+
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| GET | `/appointments` | Get appointments | Authorized Users |
+| GET | `/appointments/:id` | Get appointment details | Authorized Users |
+| POST | `/appointments` | Book appointment | Patient / Receptionist |
+| PATCH | `/appointments/:id` | Update appointment | Authorized Users |
+| PATCH | `/appointments/:id/status` | Update appointment status | Authorized Users |
+| DELETE | `/appointments/:id` | Cancel appointment | Authorized Users |
+| GET | `/appointments/availability` | Check available slots | Public / Authenticated |
+
+## 9.1 Book Appointment
+
+```http
+POST /api/v1/appointments
+```
+
+**Request Body:**
+
+```json
+{
+  "doctorId": "DOCTOR_ID",
+  "departmentId": "DEPARTMENT_ID",
+  "appointmentDate": "2026-12-10",
+  "startTime": "10:00",
+  "endTime": "10:30",
+  "reason": "General consultation"
+}
+```
+
+For a receptionist booking on behalf of a patient, the request must also identify the patient according to the backend authorization policy.
+
+**Success Response:**
+
+```json
+{
+  "success": true,
+  "message": "Appointment booked successfully",
+  "data": {
+    "appointmentId": "APT-1001",
+    "status": "pending"
+  }
+}
+```
+
+## 9.2 Check Availability
+
+```http
+GET /api/v1/appointments/availability?doctorId=DOCTOR_ID&date=2026-12-10
+```
+
+**Response:**
+
+```json
+{
+  "success": true,
+  "data": {
+    "doctorId": "DOCTOR_ID",
+    "date": "2026-12-10",
+    "availableSlots": [
+      {
+        "startTime": "10:00",
+        "endTime": "10:30"
+      },
+      {
+        "startTime": "11:00",
+        "endTime": "11:30"
+      }
+    ]
+  }
+}
+```
+
+Availability must be checked again during booking to prevent conflicting appointments.
+
+---
+
+# 10. Medical Records APIs
+
+**Base Path:** `/medical-records`
+
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| GET | `/medical-records` | Get authorized records | Authorized Users |
+| GET | `/medical-records/:id` | Get record details | Authorized Users |
+| POST | `/medical-records` | Create medical record | Doctor |
+| PATCH | `/medical-records/:id` | Update record | Authorized Doctor |
+| GET | `/medical-records/patient/:patientId` | Get patient records | Authorized Users |
+
+## 10.1 Create Medical Record
+
+```http
+POST /api/v1/medical-records
+```
+
+**Request Body:**
+
+```json
+{
+  "patientId": "PATIENT_ID",
+  "appointmentId": "APPOINTMENT_ID",
+  "symptoms": "Fever and headache",
+  "diagnosis": "To be entered by the doctor",
+  "clinicalNotes": "Consultation notes",
+  "treatmentPlan": "Treatment plan"
+}
+```
+
+The authenticated doctor identity should be obtained from the verified user session rather than trusted from arbitrary client input.
+
+---
+
+# 11. Prescription APIs
+
+**Base Path:** `/prescriptions`
+
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| GET | `/prescriptions` | Get authorized prescriptions | Authorized Users |
+| GET | `/prescriptions/:id` | Get prescription details | Authorized Users |
+| POST | `/prescriptions` | Create prescription | Doctor |
+| PATCH | `/prescriptions/:id` | Update prescription | Authorized Doctor |
+| GET | `/prescriptions/patient/:patientId` | Get patient prescriptions | Authorized Users |
+
+## 11.1 Create Prescription
+
+```http
+POST /api/v1/prescriptions
+```
+
+**Request Body:**
+
+```json
+{
+  "patientId": "PATIENT_ID",
+  "medicalRecordId": "MEDICAL_RECORD_ID",
+  "medicines": [
+    {
+      "medicineName": "Example Medicine",
+      "dosage": "1 tablet",
+      "frequency": "Twice daily",
+      "duration": "5 days",
+      "instructions": "As directed by the doctor"
+    }
+  ],
+  "instructions": "Follow the doctor's advice"
+}
+```
+
+Only authorized doctors can create prescriptions.
+
+---
+
+# 12. Admission Management APIs
+
+**Base Path:** `/admissions`
+
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| GET | `/admissions` | Get admission list | Admin / Receptionist / Doctor |
+| GET | `/admissions/:id` | Get admission details | Authorized Users |
+| POST | `/admissions` | Admit patient | Admin / Receptionist |
+| PATCH | `/admissions/:id` | Update admission | Authorized Staff |
+| PATCH | `/admissions/:id/discharge` | Discharge patient | Admin / Receptionist / Authorized Doctor |
+| GET | `/admissions/available-beds` | Get available beds | Admin / Receptionist |
+
+## 12.1 Admit Patient
+
+```http
+POST /api/v1/admissions
+```
+
+**Request Body:**
+
+```json
+{
+  "patientId": "PATIENT_ID",
+  "doctorId": "DOCTOR_ID",
+  "roomId": "ROOM_ID",
+  "bedNumber": "B-101",
+  "reason": "Hospital admission"
+}
+```
+
+The backend must verify bed availability before confirming admission.
+
+---
+
+# 13. Room Management APIs
+
+**Base Path:** `/rooms`
+
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| GET | `/rooms` | Get all rooms | Admin / Receptionist |
+| GET | `/rooms/:id` | Get room details | Admin / Receptionist |
+| POST | `/rooms` | Create room | Admin |
+| PATCH | `/rooms/:id` | Update room | Admin |
+| PATCH | `/rooms/:id/status` | Update room status | Admin |
+
+---
+
+# 14. Billing and Invoice APIs
+
+**Base Path:** `/invoices`
+
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| GET | `/invoices` | Get invoices | Admin / Receptionist |
+| GET | `/invoices/:id` | Get invoice details | Authorized Users |
+| POST | `/invoices` | Create invoice | Admin / Receptionist |
+| PATCH | `/invoices/:id` | Update permitted invoice fields | Authorized Staff |
+| GET | `/invoices/patient/:patientId` | Get patient invoices | Authorized Users |
+
+## 14.1 Create Invoice
+
+```http
+POST /api/v1/invoices
+```
+
+**Request Body:**
+
+```json
+{
+  "patientId": "PATIENT_ID",
+  "items": [
+    {
+      "description": "Consultation Fee",
+      "category": "consultation",
+      "quantity": 1,
+      "unitPrice": 500
+    },
+    {
+      "description": "Laboratory Test",
+      "category": "laboratory",
+      "quantity": 1,
+      "unitPrice": 800
+    }
+  ],
+  "discount": 100,
+  "tax": 0
+}
+```
+
+The backend must calculate subtotal, total amount, paid amount, and due amount. Client-submitted totals must not be trusted.
+
+---
+
+# 15. Payment APIs
+
+**Base Path:** `/payments`
+
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| GET | `/payments` | Get payment list | Admin / Receptionist |
+| GET | `/payments/:id` | Get payment details | Authorized Users |
+| POST | `/payments` | Record an authorized payment | Admin / Receptionist |
+| POST | `/payments/create-checkout` | Start online payment | Authenticated |
+| POST | `/payments/webhook` | Receive provider events | Payment Provider |
+| GET | `/payments/verify/:id` | Verify payment status | Authorized Users |
+
+## 15.1 Record Cash Payment
+
+```http
+POST /api/v1/payments
+```
+
+**Request Body:**
+
+```json
+{
+  "invoiceId": "INVOICE_ID",
+  "amount": 500,
+  "paymentMethod": "cash"
+}
+```
+
+## 15.2 Online Payment
+
+The online payment workflow should be:
+
+1. User selects an invoice.
+2. Frontend requests a checkout session.
+3. Backend validates the invoice and amount.
+4. Backend creates a payment session with the provider.
+5. User completes payment through the provider.
+6. Provider sends a trusted webhook or verification response.
+7. Backend verifies the payment.
+8. Backend updates the payment and invoice records.
+
+The frontend redirect page must not independently mark a payment as successful.
+
+---
+
+# 16. Pharmacy APIs
+
+**Base Path:** `/medicines`
+
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| GET | `/medicines` | Get medicine list | Pharmacist / Admin |
+| GET | `/medicines/:id` | Get medicine details | Pharmacist / Admin |
+| POST | `/medicines` | Add medicine | Pharmacist / Admin |
+| PATCH | `/medicines/:id` | Update medicine | Pharmacist / Admin |
+| DELETE | `/medicines/:id` | Deactivate medicine | Admin |
+| GET | `/medicines/low-stock` | Get low-stock medicines | Pharmacist / Admin |
+| GET | `/medicines/expiring` | Get medicines near expiry | Pharmacist / Admin |
+
+## 16.1 Add Medicine
+
+```http
+POST /api/v1/medicines
+```
+
+**Request Body:**
+
+```json
+{
+  "name": "Example Medicine",
+  "category": "Tablet",
+  "manufacturer": "Example Pharma",
+  "unitPrice": 10,
+  "quantity": 100,
+  "reorderLevel": 20
+}
+```
+
+---
+
+# 17. Inventory APIs
+
+**Base Path:** `/inventory`
+
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| GET | `/inventory/movements` | Get stock history | Pharmacist / Admin |
+| POST | `/inventory/stock-in` | Add stock | Pharmacist |
+| POST | `/inventory/stock-out` | Remove stock | Pharmacist |
+| POST | `/inventory/dispense` | Dispense prescribed medicine | Pharmacist |
+| GET | `/inventory/summary` | Get inventory summary | Pharmacist / Admin |
+
+All stock changes must be recorded in inventory movement history.
+
+---
+
+# 18. Laboratory APIs
+
+**Base Path:** `/laboratory`
+
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| GET | `/laboratory/tests` | Get available tests | Authorized Users |
+| POST | `/laboratory/tests` | Create test | Admin / Laboratory Staff |
+| PATCH | `/laboratory/tests/:id` | Update test | Admin / Laboratory Staff |
+| POST | `/laboratory/orders` | Create lab order | Authorized Users |
+| GET | `/laboratory/orders` | Get lab orders | Laboratory Staff / Doctor / Admin |
+| GET | `/laboratory/orders/:id` | Get order details | Authorized Users |
+| PATCH | `/laboratory/orders/:id/status` | Update order status | Laboratory Staff |
+| POST | `/laboratory/results` | Submit test result | Laboratory Staff |
+| GET | `/laboratory/results/:id` | Get test result | Authorized Users |
+
+## 18.1 Create Laboratory Order
+
+```http
+POST /api/v1/laboratory/orders
+```
+
+**Request Body:**
+
+```json
+{
+  "patientId": "PATIENT_ID",
+  "doctorId": "DOCTOR_ID",
+  "tests": [
+    "TEST_ID_1",
+    "TEST_ID_2"
+  ],
+  "notes": "Laboratory test request"
+}
+```
+
+## 18.2 Submit Laboratory Result
+
+```http
+POST /api/v1/laboratory/results
+```
+
+**Request Body:**
+
+```json
+{
+  "labOrderId": "LAB_ORDER_ID",
+  "testId": "TEST_ID",
+  "result": {
+    "value": "Example Result"
+  },
+  "unit": "Example Unit",
+  "referenceRange": "Configured reference range",
+  "remarks": "Laboratory remarks"
+}
+```
+
+Only authorized laboratory staff can submit or update results.
+
+---
+
+# 19. Notification APIs
+
+**Base Path:** `/notifications`
+
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| GET | `/notifications` | Get current user's notifications | Authenticated |
+| GET | `/notifications/unread-count` | Get unread count | Authenticated |
+| PATCH | `/notifications/:id/read` | Mark as read | Owner |
+| PATCH | `/notifications/read-all` | Mark all as read | Owner |
+| DELETE | `/notifications/:id` | Delete notification | Owner |
+
+The backend must ensure users can only manage their own notifications.
+
+---
+
+# 20. Reports and Dashboard APIs
+
+**Base Path:** `/reports`
+
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| GET | `/reports/dashboard` | Dashboard summary | Role-based |
+| GET | `/reports/patients` | Patient statistics | Admin |
+| GET | `/reports/appointments` | Appointment statistics | Admin / Authorized Staff |
+| GET | `/reports/revenue` | Revenue summary | Admin / Authorized Staff |
+| GET | `/reports/pharmacy` | Pharmacy statistics | Admin / Pharmacist |
+| GET | `/reports/laboratory` | Laboratory statistics | Admin / Laboratory Staff |
+
+## 20.1 Dashboard Summary
+
+```http
+GET /api/v1/reports/dashboard
+```
+
+The response must depend on the authenticated user's role.
+
+**Example Admin Response:**
+
+```json
+{
+  "success": true,
+  "data": {
+    "totalPatients": 1200,
+    "totalDoctors": 45,
+    "totalAppointments": 350,
+    "todayAppointments": 25,
+    "totalRevenue": 250000
+  }
+}
+```
+
+These values are illustrative sample data, not actual hospital statistics.
+
+---
+
+# 21. File Upload APIs
+
+**Base Path:** `/uploads`
+
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| POST | `/uploads/profile-image` | Upload profile image | Authenticated |
+| POST | `/uploads/medical-document` | Upload medical document | Authorized Users |
+| DELETE | `/uploads/:id` | Delete permitted uploaded file | Owner / Admin |
+
+File upload requirements:
+
+- Validate file type.
+- Validate file size.
+- Use secure storage.
+- Restrict access to sensitive documents.
+- Do not trust client-provided filenames.
+- Prevent unauthorized file access.
+
+---
+
+# 22. Pagination, Filtering and Sorting
+
+List endpoints should support pagination where appropriate.
+
+## 22.1 Query Example
+
+```http
+GET /api/v1/patients?page=1&limit=10&search=rahim&sortBy=createdAt&order=desc
+```
+
+## 22.2 Common Query Parameters
+
+| Parameter | Description |
+|---|---|
+| page | Page number |
+| limit | Records per page |
+| search | Search keyword |
+| sortBy | Field to sort |
+| order | asc or desc |
+| status | Filter by status |
+| startDate | Start date |
+| endDate | End date |
+
+The backend must validate pagination limits and allowed sort fields.
+
+---
+
+# 23. HTTP Status Codes
+
+| Status Code | Meaning | Example |
+|---|---|---|
+| 200 | OK | Data retrieved |
+| 201 | Created | Patient created |
+| 204 | No Content | Successful deletion |
+| 400 | Bad Request | Invalid request |
+| 401 | Unauthorized | Invalid or missing token |
+| 403 | Forbidden | Insufficient permission |
+| 404 | Not Found | Resource not found |
+| 409 | Conflict | Duplicate or conflicting data |
+| 422 | Unprocessable Entity | Validation error |
+| 429 | Too Many Requests | Rate limit exceeded |
+| 500 | Internal Server Error | Unexpected server error |
+
+---
+
+# 24. API Security Requirements
+
+The API must follow these security requirements:
+
+1. Use HTTPS in production.
+2. Validate all incoming request data.
+3. Hash passwords using bcrypt.
+4. Verify JWT before protected operations.
+5. Enforce role-based authorization.
+6. Verify patient and resource ownership.
+7. Apply rate limiting to sensitive endpoints.
+8. Configure CORS with trusted frontend origins.
+9. Use secure HTTP headers.
+10. Protect sensitive environment variables.
+11. Validate uploaded files.
+12. Verify payment provider callbacks.
+13. Avoid exposing sensitive information in error responses.
+14. Maintain appropriate audit logs.
+15. Use transactions where multiple related database changes must succeed together.
+
+---
+
+# 25. API Testing Requirements
+
+The following API categories must be tested:
+
+- Authentication APIs.
+- User management APIs.
+- Patient APIs.
+- Doctor APIs.
+- Appointment APIs.
+- Medical record APIs.
+- Prescription APIs.
+- Admission APIs.
+- Billing and payment APIs.
+- Pharmacy APIs.
+- Laboratory APIs.
+- Notification APIs.
+- Reports APIs.
+
+Each endpoint should be tested for:
+
+- Successful requests.
+- Invalid request data.
+- Missing authentication.
+- Invalid authentication.
+- Insufficient permissions.
+- Missing resources.
+- Duplicate data.
+- Unexpected server errors.
+
+---
+
+# 26. Conclusion
+
+This document defines the proposed REST API structure for the SmartCare Hospital Management System.
+
+It provides endpoint conventions, request examples, response formats, authentication requirements, and authorization guidelines.
+
+The final API implementation may be adjusted according to approved business requirements and actual backend architecture.
+
+**Project:** SmartCare Hospital Management System  
+**API Version:** v1  
+**Tagline:** Smarter Care, Healthier Life.

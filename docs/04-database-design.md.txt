@@ -1,0 +1,1070 @@
+# SmartCare Hospital Management System
+## Database Design Document
+
+**Project Name:** SmartCare  
+**Database:** MongoDB  
+**ODM:** Mongoose  
+**Document Version:** 1.0  
+**Status:** Proposed
+
+---
+
+# 1. Introduction
+
+## 1.1 Purpose
+
+This document defines the proposed database structure for the SmartCare Hospital Management System.
+
+It describes:
+
+- Database collections.
+- Document fields and data types.
+- Relationships between collections.
+- Primary references.
+- Validation rules.
+- Indexing strategy.
+- Status values.
+- Data integrity requirements.
+
+## 1.2 Database Technology
+
+SmartCare will use MongoDB as its primary database.
+
+Mongoose will be used for:
+
+- Schema definition.
+- Data validation.
+- Model creation.
+- Database relationships.
+- Query operations.
+- Middleware and document hooks where appropriate.
+
+## 1.3 Database Naming Convention
+
+The following conventions should be followed:
+
+- Collection names should be lowercase and plural.
+- Field names should use camelCase.
+- MongoDB ObjectId should be used for document identifiers.
+- Dates should use the MongoDB Date type.
+- Monetary values should use a consistent currency and precision strategy.
+- Referenced documents should use ObjectId fields.
+
+---
+
+# 2. Database Architecture
+
+## 2.1 Proposed Collections
+
+SmartCare will use the following MongoDB collections:
+
+| No. | Collection | Purpose |
+|---|---|---|
+| 1 | users | Authentication and user accounts |
+| 2 | patients | Patient profiles |
+| 3 | doctors | Doctor profiles |
+| 4 | departments | Hospital departments |
+| 5 | appointments | Appointment records |
+| 6 | medicalRecords | Medical records |
+| 7 | prescriptions | Prescriptions |
+| 8 | admissions | Patient admission records |
+| 9 | rooms | Room and bed information |
+| 10 | invoices | Billing records |
+| 11 | payments | Payment transactions |
+| 12 | medicines | Medicine information |
+| 13 | inventoryMovements | Medicine stock history |
+| 14 | labTests | Available laboratory tests |
+| 15 | labOrders | Patient laboratory orders |
+| 16 | labResults | Laboratory results |
+| 17 | notifications | User notifications |
+| 18 | auditLogs | Important activity history |
+
+---
+
+# 3. Collection Design
+
+## 3.1 Users Collection
+
+**Collection:** `users`
+
+**Purpose:** Stores authentication information and account details for all system users.
+
+### Fields
+
+| Field | Data Type | Required | Description |
+|---|---|---|---|
+| _id | ObjectId | Yes | Unique user ID |
+| name | String | Yes | Full name |
+| email | String | Yes | Unique email |
+| phone | String | No | Phone number |
+| password | String | Yes | Hashed password |
+| role | String | Yes | User role |
+| avatar | String | No | Profile image URL |
+| isActive | Boolean | Yes | Account status |
+| isEmailVerified | Boolean | Yes | Email verification status |
+| createdAt | Date | Yes | Creation date |
+| updatedAt | Date | Yes | Last update date |
+
+### Role Values
+
+```text
+admin
+doctor
+patient
+receptionist
+pharmacist
+laboratory
+```
+
+### Example Document
+
+```json
+{
+  "_id": "ObjectId",
+  "name": "Rahim Ahmed",
+  "email": "rahim@example.com",
+  "phone": "01700000000",
+  "password": "hashed_password",
+  "role": "patient",
+  "avatar": "https://example.com/avatar.jpg",
+  "isActive": true,
+  "isEmailVerified": false,
+  "createdAt": "2026-12-01T10:00:00.000Z",
+  "updatedAt": "2026-12-01T10:00:00.000Z"
+}
+```
+
+### Indexes
+
+- Unique index on `email`.
+- Index on `role`.
+- Index on `isActive`.
+
+**Security:** Plain-text passwords must never be stored.
+
+---
+
+## 3.2 Patients Collection
+
+**Collection:** `patients`
+
+**Purpose:** Stores patient-specific information.
+
+### Fields
+
+| Field | Data Type | Required | Description |
+|---|---|---|---|
+| _id | ObjectId | Yes | Patient ID |
+| userId | ObjectId | Yes | Reference to users |
+| patientId | String | Yes | Unique patient number |
+| dateOfBirth | Date | No | Date of birth |
+| gender | String | No | Gender |
+| bloodGroup | String | No | Blood group |
+| address | String | No | Residential address |
+| emergencyContact | Object | No | Emergency contact details |
+| createdAt | Date | Yes | Creation date |
+| updatedAt | Date | Yes | Last update date |
+
+### Emergency Contact Object
+
+| Field | Data Type |
+|---|---|
+| name | String |
+| relationship | String |
+| phone | String |
+
+### Gender Values
+
+```text
+male
+female
+other
+prefer_not_to_say
+```
+
+### Blood Group Values
+
+```text
+A+
+A-
+B+
+B-
+AB+
+AB-
+O+
+O-
+```
+
+### Indexes
+
+- Unique index on `patientId`.
+- Unique index on `userId`.
+
+---
+
+## 3.3 Doctors Collection
+
+**Collection:** `doctors`
+
+**Purpose:** Stores professional information about doctors.
+
+### Fields
+
+| Field | Data Type | Required | Description |
+|---|---|---|---|
+| _id | ObjectId | Yes | Doctor ID |
+| userId | ObjectId | Yes | Reference to users |
+| doctorId | String | Yes | Unique doctor number |
+| departmentId | ObjectId | Yes | Reference to departments |
+| specialization | String | Yes | Medical specialization |
+| qualifications | Array of String | No | Educational qualifications |
+| experience | Number | No | Years of experience |
+| consultationFee | Number | Yes | Consultation fee |
+| bio | String | No | Doctor biography |
+| availability | Array | No | Weekly schedule |
+| isAvailable | Boolean | Yes | Availability status |
+| createdAt | Date | Yes | Creation date |
+| updatedAt | Date | Yes | Last update date |
+
+### Availability Object
+
+| Field | Data Type |
+|---|---|
+| day | String |
+| startTime | String |
+| endTime | String |
+| isAvailable | Boolean |
+
+### Indexes
+
+- Unique index on `doctorId`.
+- Unique index on `userId`.
+- Index on `departmentId`.
+- Index on `specialization`.
+
+---
+
+## 3.4 Departments Collection
+
+**Collection:** `departments`
+
+**Purpose:** Stores hospital department information.
+
+### Fields
+
+| Field | Data Type | Required |
+|---|---|---|
+| _id | ObjectId | Yes |
+| name | String | Yes |
+| slug | String | Yes |
+| description | String | No |
+| image | String | No |
+| isActive | Boolean | Yes |
+| createdAt | Date | Yes |
+| updatedAt | Date | Yes |
+
+### Example Departments
+
+```text
+Cardiology
+Neurology
+Orthopedics
+Dermatology
+Pediatrics
+Gynecology
+Medicine
+Surgery
+```
+
+### Indexes
+
+- Unique index on `slug`.
+- Index on `isActive`.
+
+---
+
+## 3.5 Appointments Collection
+
+**Collection:** `appointments`
+
+**Purpose:** Stores patient appointment information.
+
+### Fields
+
+| Field | Data Type | Required |
+|---|---|---|
+| _id | ObjectId | Yes |
+| appointmentId | String | Yes |
+| patientId | ObjectId | Yes |
+| doctorId | ObjectId | Yes |
+| departmentId | ObjectId | Yes |
+| appointmentDate | Date | Yes |
+| startTime | String | Yes |
+| endTime | String | Yes |
+| reason | String | No |
+| status | String | Yes |
+| bookingSource | String | No |
+| createdAt | Date | Yes |
+| updatedAt | Date | Yes |
+
+### Appointment Status
+
+```text
+pending
+confirmed
+completed
+cancelled
+rejected
+no_show
+```
+
+### Booking Source
+
+```text
+online
+reception
+admin
+```
+
+### Indexes
+
+- Unique index on `appointmentId`.
+- Index on `patientId`.
+- Index on `doctorId`.
+- Index on `appointmentDate`.
+- Compound index on `doctorId`, `appointmentDate`, and `status`.
+
+**Important:** Appointment conflict prevention must be enforced through backend business logic and appropriate database concurrency controls. A normal compound index alone does not prevent every overlapping time-slot conflict.
+
+---
+
+## 3.6 Medical Records Collection
+
+**Collection:** `medicalRecords`
+
+**Purpose:** Stores patient consultation and clinical records.
+
+### Fields
+
+| Field | Data Type | Required |
+|---|---|---|
+| _id | ObjectId | Yes |
+| patientId | ObjectId | Yes |
+| doctorId | ObjectId | Yes |
+| appointmentId | ObjectId | No |
+| visitDate | Date | Yes |
+| symptoms | String | No |
+| diagnosis | String | No |
+| clinicalNotes | String | No |
+| treatmentPlan | String | No |
+| followUpDate | Date | No |
+| attachments | Array of String | No |
+| createdAt | Date | Yes |
+| updatedAt | Date | Yes |
+
+### Indexes
+
+- Index on `patientId`.
+- Index on `doctorId`.
+- Index on `visitDate`.
+
+**Security:** Medical records contain sensitive information and must only be accessible to authorized users.
+
+---
+
+## 3.7 Prescriptions Collection
+
+**Collection:** `prescriptions`
+
+**Purpose:** Stores prescriptions created by authorized doctors.
+
+### Fields
+
+| Field | Data Type | Required |
+|---|---|---|
+| _id | ObjectId | Yes |
+| prescriptionId | String | Yes |
+| patientId | ObjectId | Yes |
+| doctorId | ObjectId | Yes |
+| medicalRecordId | ObjectId | No |
+| medicines | Array of Object | Yes |
+| instructions | String | No |
+| prescriptionDate | Date | Yes |
+| createdAt | Date | Yes |
+| updatedAt | Date | Yes |
+
+### Medicine Object
+
+| Field | Data Type |
+|---|---|
+| medicineId | ObjectId |
+| medicineName | String |
+| dosage | String |
+| frequency | String |
+| duration | String |
+| instructions | String |
+
+### Indexes
+
+- Unique index on `prescriptionId`.
+- Index on `patientId`.
+- Index on `doctorId`.
+- Index on `prescriptionDate`.
+
+**Note:** Prescription information must be entered and reviewed by qualified medical professionals.
+
+---
+
+## 3.8 Admissions Collection
+
+**Collection:** `admissions`
+
+**Purpose:** Stores inpatient admission and discharge information.
+
+### Fields
+
+| Field | Data Type | Required |
+|---|---|---|
+| _id | ObjectId | Yes |
+| admissionId | String | Yes |
+| patientId | ObjectId | Yes |
+| doctorId | ObjectId | Yes |
+| roomId | ObjectId | Yes |
+| bedNumber | String | Yes |
+| admissionDate | Date | Yes |
+| dischargeDate | Date | No |
+| reason | String | No |
+| status | String | Yes |
+| dischargeNotes | String | No |
+| createdAt | Date | Yes |
+| updatedAt | Date | Yes |
+
+### Admission Status
+
+```text
+admitted
+discharged
+cancelled
+```
+
+### Indexes
+
+- Unique index on `admissionId`.
+- Index on `patientId`.
+- Index on `doctorId`.
+- Index on `roomId`.
+- Index on `status`.
+
+---
+
+## 3.9 Rooms Collection
+
+**Collection:** `rooms`
+
+**Purpose:** Stores hospital room and bed information.
+
+### Fields
+
+| Field | Data Type | Required |
+|---|---|---|
+| _id | ObjectId | Yes |
+| roomNumber | String | Yes |
+| roomType | String | Yes |
+| floor | Number | No |
+| beds | Array of Object | Yes |
+| isActive | Boolean | Yes |
+| createdAt | Date | Yes |
+| updatedAt | Date | Yes |
+
+### Bed Object
+
+| Field | Data Type |
+|---|---|
+| bedNumber | String |
+| status | String |
+
+### Bed Status
+
+```text
+available
+occupied
+maintenance
+```
+
+### Indexes
+
+- Unique index on `roomNumber`.
+
+**Important:** Bed assignment must be handled atomically to prevent multiple active admissions from receiving the same bed.
+
+---
+
+## 3.10 Invoices Collection
+
+**Collection:** `invoices`
+
+**Purpose:** Stores hospital billing information.
+
+### Fields
+
+| Field | Data Type | Required |
+|---|---|---|
+| _id | ObjectId | Yes |
+| invoiceId | String | Yes |
+| patientId | ObjectId | Yes |
+| appointmentId | ObjectId | No |
+| admissionId | ObjectId | No |
+| items | Array of Object | Yes |
+| subtotal | Number | Yes |
+| discount | Number | Yes |
+| tax | Number | Yes |
+| totalAmount | Number | Yes |
+| paidAmount | Number | Yes |
+| dueAmount | Number | Yes |
+| status | String | Yes |
+| issuedAt | Date | Yes |
+| createdAt | Date | Yes |
+| updatedAt | Date | Yes |
+
+### Invoice Item Object
+
+| Field | Data Type |
+|---|---|
+| description | String |
+| category | String |
+| quantity | Number |
+| unitPrice | Number |
+| total | Number |
+
+### Invoice Status
+
+```text
+unpaid
+partially_paid
+paid
+cancelled
+```
+
+### Indexes
+
+- Unique index on `invoiceId`.
+- Index on `patientId`.
+- Index on `status`.
+- Index on `issuedAt`.
+
+**Note:** Financial values must use a consistent currency and precision strategy. Invoice totals should be calculated by the backend.
+
+---
+
+## 3.11 Payments Collection
+
+**Collection:** `payments`
+
+**Purpose:** Stores payment transaction information.
+
+### Fields
+
+| Field | Data Type | Required |
+|---|---|---|
+| _id | ObjectId | Yes |
+| paymentId | String | Yes |
+| invoiceId | ObjectId | Yes |
+| patientId | ObjectId | Yes |
+| amount | Number | Yes |
+| paymentMethod | String | Yes |
+| transactionId | String | No |
+| providerReference | String | No |
+| status | String | Yes |
+| paidAt | Date | No |
+| createdAt | Date | Yes |
+| updatedAt | Date | Yes |
+
+### Payment Methods
+
+```text
+cash
+card
+mobile_banking
+online
+```
+
+### Payment Status
+
+```text
+pending
+successful
+failed
+refunded
+```
+
+### Indexes
+
+- Unique index on `paymentId`.
+- Index on `invoiceId`.
+- Index on `patientId`.
+- Index on `status`.
+- Unique sparse index on verified provider transaction identifiers where applicable.
+
+**Security:** Payment success must be confirmed by the backend through the payment provider's verification process.
+
+---
+
+## 3.12 Medicines Collection
+
+**Collection:** `medicines`
+
+**Purpose:** Stores medicine and pharmacy inventory information.
+
+### Fields
+
+| Field | Data Type | Required |
+|---|---|---|
+| _id | ObjectId | Yes |
+| medicineId | String | Yes |
+| name | String | Yes |
+| category | String | No |
+| manufacturer | String | No |
+| unitPrice | Number | Yes |
+| quantity | Number | Yes |
+| reorderLevel | Number | No |
+| batches | Array of Object | No |
+| isActive | Boolean | Yes |
+| createdAt | Date | Yes |
+| updatedAt | Date | Yes |
+
+### Batch Object
+
+| Field | Data Type |
+|---|---|
+| batchNumber | String |
+| quantity | Number |
+| expiryDate | Date |
+| purchasePrice | Number |
+
+### Indexes
+
+- Unique index on `medicineId`.
+- Index on `name`.
+- Index on `category`.
+
+**Important:** Batch-level inventory should be used when tracking expiry dates and dispensing stock accurately.
+
+---
+
+## 3.13 Inventory Movements Collection
+
+**Collection:** `inventoryMovements`
+
+**Purpose:** Tracks medicine stock changes.
+
+### Fields
+
+| Field | Data Type | Required |
+|---|---|---|
+| _id | ObjectId | Yes |
+| medicineId | ObjectId | Yes |
+| batchNumber | String | No |
+| movementType | String | Yes |
+| quantity | Number | Yes |
+| referenceId | ObjectId | No |
+| note | String | No |
+| performedBy | ObjectId | Yes |
+| createdAt | Date | Yes |
+
+### Movement Types
+
+```text
+stock_in
+stock_out
+dispensed
+adjustment
+expired
+```
+
+### Indexes
+
+- Index on `medicineId`.
+- Index on `performedBy`.
+- Index on `createdAt`.
+
+---
+
+## 3.14 Lab Tests Collection
+
+**Collection:** `labTests`
+
+**Purpose:** Stores available laboratory test information.
+
+### Fields
+
+| Field | Data Type | Required |
+|---|---|---|
+| _id | ObjectId | Yes |
+| testId | String | Yes |
+| name | String | Yes |
+| category | String | No |
+| description | String | No |
+| price | Number | Yes |
+| preparationInstructions | String | No |
+| estimatedDuration | String | No |
+| isActive | Boolean | Yes |
+| createdAt | Date | Yes |
+| updatedAt | Date | Yes |
+
+### Indexes
+
+- Unique index on `testId`.
+- Index on `name`.
+- Index on `category`.
+
+---
+
+## 3.15 Lab Orders Collection
+
+**Collection:** `labOrders`
+
+**Purpose:** Stores patient laboratory test orders.
+
+### Fields
+
+| Field | Data Type | Required |
+|---|---|---|
+| _id | ObjectId | Yes |
+| orderId | String | Yes |
+| patientId | ObjectId | Yes |
+| doctorId | ObjectId | No |
+| tests | Array of ObjectId | Yes |
+| orderedAt | Date | Yes |
+| status | String | Yes |
+| notes | String | No |
+| createdAt | Date | Yes |
+| updatedAt | Date | Yes |
+
+### Lab Order Status
+
+```text
+pending
+sample_collected
+processing
+completed
+cancelled
+```
+
+### Indexes
+
+- Unique index on `orderId`.
+- Index on `patientId`.
+- Index on `doctorId`.
+- Index on `status`.
+
+---
+
+## 3.16 Lab Results Collection
+
+**Collection:** `labResults`
+
+**Purpose:** Stores laboratory test results.
+
+### Fields
+
+| Field | Data Type | Required |
+|---|---|---|
+| _id | ObjectId | Yes |
+| labOrderId | ObjectId | Yes |
+| patientId | ObjectId | Yes |
+| testId | ObjectId | Yes |
+| result | Mixed/Object | Yes |
+| unit | String | No |
+| referenceRange | String | No |
+| remarks | String | No |
+| reportedBy | ObjectId | Yes |
+| reportedAt | Date | Yes |
+| createdAt | Date | Yes |
+| updatedAt | Date | Yes |
+
+### Indexes
+
+- Index on `labOrderId`.
+- Index on `patientId`.
+- Index on `testId`.
+- Index on `reportedAt`.
+
+**Note:** Different laboratory tests may require different result formats. The schema should support appropriate structured result data.
+
+---
+
+## 3.17 Notifications Collection
+
+**Collection:** `notifications`
+
+**Purpose:** Stores notifications for users.
+
+### Fields
+
+| Field | Data Type | Required |
+|---|---|---|
+| _id | ObjectId | Yes |
+| userId | ObjectId | Yes |
+| title | String | Yes |
+| message | String | Yes |
+| type | String | Yes |
+| referenceId | ObjectId | No |
+| isRead | Boolean | Yes |
+| createdAt | Date | Yes |
+
+### Notification Types
+
+```text
+appointment
+payment
+prescription
+laboratory
+system
+```
+
+### Indexes
+
+- Index on `userId`.
+- Compound index on `userId` and `isRead`.
+- Index on `createdAt`.
+
+---
+
+## 3.18 Audit Logs Collection
+
+**Collection:** `auditLogs`
+
+**Purpose:** Stores important system activity for traceability.
+
+### Fields
+
+| Field | Data Type | Required |
+|---|---|---|
+| _id | ObjectId | Yes |
+| userId | ObjectId | Yes |
+| action | String | Yes |
+| module | String | Yes |
+| targetId | ObjectId | No |
+| description | String | No |
+| ipAddress | String | No |
+| createdAt | Date | Yes |
+
+### Example Actions
+
+```text
+USER_CREATED
+USER_UPDATED
+PATIENT_UPDATED
+APPOINTMENT_CREATED
+MEDICAL_RECORD_CREATED
+PRESCRIPTION_CREATED
+INVOICE_CREATED
+PAYMENT_VERIFIED
+```
+
+### Indexes
+
+- Index on `userId`.
+- Index on `module`.
+- Index on `action`.
+- Index on `createdAt`.
+
+**Security:** Audit logs should be protected from unauthorized modification and must not store passwords, access tokens, or unnecessary sensitive data.
+
+---
+
+# 4. Collection Relationship Overview
+
+The following diagram shows the main logical relationships.
+
+```mermaid
+erDiagram
+    USERS ||--o| PATIENTS : has
+    USERS ||--o| DOCTORS : has
+
+    DEPARTMENTS ||--o{ DOCTORS : contains
+
+    PATIENTS ||--o{ APPOINTMENTS : books
+    DOCTORS ||--o{ APPOINTMENTS : attends
+
+    PATIENTS ||--o{ MEDICAL_RECORDS : owns
+    DOCTORS ||--o{ MEDICAL_RECORDS : creates
+
+    PATIENTS ||--o{ PRESCRIPTIONS : receives
+    DOCTORS ||--o{ PRESCRIPTIONS : creates
+
+    PATIENTS ||--o{ ADMISSIONS : has
+    ROOMS ||--o{ ADMISSIONS : assigned
+
+    PATIENTS ||--o{ INVOICES : receives
+    INVOICES ||--o{ PAYMENTS : contains
+
+    MEDICINES ||--o{ INVENTORY_MOVEMENTS : tracks
+
+    PATIENTS ||--o{ LAB_ORDERS : has
+    LAB_ORDERS ||--o{ LAB_RESULTS : produces
+
+    USERS ||--o{ NOTIFICATIONS : receives
+    USERS ||--o{ AUDIT_LOGS : performs
+```
+
+**Note:** The diagram represents logical relationships. MongoDB references and embedded documents should be selected according to query patterns and consistency requirements.
+
+---
+
+# 5. Common Schema Requirements
+
+The following fields should be used where appropriate:
+
+```typescript
+{
+  createdAt: Date;
+  updatedAt: Date;
+}
+```
+
+Mongoose schemas can use timestamps:
+
+```typescript
+{
+  timestamps: true
+}
+```
+
+This automatically manages `createdAt` and `updatedAt`.
+
+## 5.1 ObjectId References
+
+Use Mongoose ObjectId references for related documents.
+
+Example:
+
+```typescript
+patientId: {
+  type: mongoose.Schema.Types.ObjectId,
+  ref: "Patient",
+  required: true
+}
+```
+
+## 5.2 Required Field Validation
+
+Important fields must be validated at the schema and request levels.
+
+## 5.3 Unique Fields
+
+Fields such as email, patient ID, doctor ID, invoice ID, and appointment ID should have appropriate unique indexes.
+
+Application-level checks alone are not enough to guarantee uniqueness under concurrent requests.
+
+---
+
+# 6. Database Indexing Strategy
+
+Indexes should be created based on frequently used queries.
+
+| Collection | Field | Index Type |
+|---|---|---|
+| users | email | Unique |
+| users | role | Single |
+| patients | patientId | Unique |
+| patients | userId | Unique |
+| doctors | doctorId | Unique |
+| doctors | departmentId | Single |
+| departments | slug | Unique |
+| appointments | doctorId + appointmentDate + status | Compound |
+| appointments | patientId | Single |
+| medicalRecords | patientId + visitDate | Compound |
+| prescriptions | patientId + prescriptionDate | Compound |
+| invoices | invoiceId | Unique |
+| payments | invoiceId | Single |
+| medicines | medicineId | Unique |
+| labOrders | patientId + status | Compound |
+| notifications | userId + isRead | Compound |
+| auditLogs | createdAt | Single |
+
+**Important:** Indexes improve query performance but increase storage and write overhead. Indexes should be reviewed using actual query patterns.
+
+---
+
+# 7. Data Integrity Rules
+
+The following rules must be enforced:
+
+1. Every patient profile must reference a valid user account.
+2. Every doctor profile must reference a valid user account.
+3. Every doctor must reference a valid department.
+4. Every appointment must reference a valid patient and doctor.
+5. Every medical record must reference the correct patient.
+6. Every prescription must reference an authorized doctor and patient.
+7. An occupied bed must not be assigned to another active admission.
+8. Every payment must reference a valid invoice.
+9. Inventory changes must be recorded.
+10. Laboratory results must reference valid laboratory orders and tests.
+11. Sensitive records must be accessible only to authorized users.
+
+For operations involving multiple related documents, MongoDB transactions should be considered when the database deployment supports them.
+
+---
+
+# 8. Data Security and Privacy
+
+- Passwords must be hashed before storage.
+- Sensitive medical information must be protected.
+- Role-based authorization must be enforced.
+- Users must only access permitted records.
+- Database credentials must be stored securely.
+- Production database access must be restricted.
+- Backups must be protected.
+- Audit logs should record important changes.
+- Sensitive information should not be exposed in application logs.
+- Data retention and deletion rules should be defined by hospital policy.
+
+---
+
+# 9. Database Backup Strategy
+
+A backup strategy should be established before production deployment.
+
+Recommended practices:
+
+- Schedule regular database backups.
+- Protect backup files with access controls.
+- Store backups separately from the production database.
+- Define backup retention periods.
+- Test database restoration regularly.
+- Document recovery procedures.
+
+---
+
+# 10. Future Database Enhancements
+
+Possible future collections:
+
+| Collection | Purpose |
+|---|---|
+| insurancePolicies | Patient insurance information |
+| insuranceClaims | Insurance claim records |
+| doctorSchedules | Advanced doctor scheduling |
+| bedTransfers | Patient bed transfer history |
+| staffAttendance | Staff attendance |
+| medicalAttachments | Medical document metadata |
+| branches | Multi-branch hospital support |
+| activitySessions | Session and login activity |
+
+These collections should be introduced only when required by the approved project scope.
+
+---
+
+# 11. Conclusion
+
+This document defines the proposed MongoDB database design for the SmartCare Hospital Management System.
+
+It establishes the collection structure, document fields, relationships, indexes, and data integrity requirements.
+
+The final schema should be reviewed during implementation and adjusted according to actual hospital workflows, security requirements, and application query patterns.
+
+**Project:** SmartCare Hospital Management System  
+**Database:** MongoDB  
+**ODM:** Mongoose  
+**Tagline:** Smarter Care, Healthier Life.

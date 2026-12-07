@@ -1,0 +1,277 @@
+# 15 – Change Log
+
+# SmartCare – Hospital Management System
+
+**Project Name:** SmartCare  
+**Project Type:** Hospital Management System  
+**Documentation:** Change Log  
+**Version:** 1.0.0
+
+---
+
+# 1. Introduction
+
+## 1.1 Purpose
+
+এই Change Log-এর উদ্দেশ্য হলো SmartCare Project-এর সব গুরুত্বপূর্ণ পরিবর্তনের ইতিহাস সংরক্ষণ করা।
+
+Project Development-এর সময় নতুন Feature যোগ করা, পুরোনো Feature Update করা, Bug Fix করা এবং Database পরিবর্তন করার তথ্য এখানে লিখে রাখতে হবে।
+
+## 1.2 Change Log Benefits
+
+- Project History সংরক্ষণ করা।
+- Development Progress Track করা।
+- নতুন Feature-এর তথ্য রাখা।
+- Bug Fixing History সংরক্ষণ করা।
+- Database Changes Track করা।
+- Team Members-দের মধ্যে Communication সহজ করা।
+
+---
+
+# 2. Version History
+
+| Version | Date | Changes | Status |
+|---|---|---|---|
+| 1.0.0 | 2026-12-01 | Initial Project Documentation | Planned |
+
+---
+
+# 3. Project Documentation Changes
+
+| Document | Version | Change Description | Date |
+|---|---|---|---|
+| Project Overview | 1.0.0 | Initial Documentation | |
+| SRS | 1.0.0 | Initial Requirements | |
+| System Architecture | 1.0.0 | Initial Architecture | |
+| Database Design | 1.0.0 | Initial Database Design | |
+| API Documentation | 1.0.0 | Initial API Structure | |
+| UI/UX Requirements | 1.0.0 | Initial UI/UX Requirements | |
+| Security Requirements | 1.0.0 | Initial Security Plan | |
+| Testing Plan | 1.0.0 | Initial Testing Plan | |
+| Deployment Plan | 1.0.0 | Initial Deployment Plan | |
+| Development Roadmap | 1.0.0 | Initial Development Roadmap | |
+| Use Case Diagram | 1.0.0 | Initial Use Case Design | |
+| ERD Database Diagram | 1.0.0 | Initial Database Relationships | |
+| Workflow Diagrams | 1.0.0 | Initial Workflow Design | |
+| User Manual | 1.0.0 | Initial User Guide | |
+
+---
+
+# 4. Feature Change History
+
+নতুন Feature যোগ বা Update করলে এখানে লিখবে।
+
+| Date | Feature | Change Type | Description |
+|---|---|---|---|
+| | Authentication | Added | |
+| | User Management | Added | |
+| | Appointment Management | Added | |
+| | Medical Records | Added | |
+| | Prescription Management | Added | |
+| | Billing & Payment | Added | |
+| | Pharmacy Management | Added | |
+| | Laboratory Management | Added | |
+
+Change Type:
+
+- Added
+- Updated
+- Removed
+- Fixed
+
+---
+
+# 5. Database Change History
+
+Database-এর Entity, Field, Relationship অথবা Schema পরিবর্তন হলে এখানে লিখবে।
+
+| Date | Collection | Change Type | Description |
+|---|---|---|---|
+| | users | Added | |
+| | patients | Added | |
+| | doctors | Added | |
+| | departments | Added | |
+| | appointments | Added | |
+| | medicalRecords | Added | |
+| | prescriptions | Added | |
+| | bills | Added | |
+| | payments | Added | |
+| | medicines | Added | |
+| | labOrders | Added | |
+| | notifications | Added | |
+
+---
+
+# 6. API Change History
+
+API Endpoint তৈরি, Update বা Remove করলে এখানে লিখবে।
+
+| Date | Method | Endpoint | Change Type | Description |
+|---|---|---|---|---|
+| | POST | /api/auth/register | Added | |
+| | POST | /api/auth/login | Added | |
+| | GET | /api/users | Added | |
+| | GET | /api/doctors | Added | |
+| | POST | /api/appointments | Added | |
+| | GET | /api/appointments | Added | |
+
+---
+
+# 7. Bug Fix History
+
+Project-এর Bug এবং তার সমাধান এখানে লিখবে।
+
+| Bug ID | Date | Bug Description | Solution | Status |
+|---|---|---|---|---|
+| BUG-001 | | | | Open |
+| BUG-002 | | | | Open |
+| BUG-003 | | | | Open |
+
+Bug Priority:
+
+- Critical
+- High
+- Medium
+- Low
+
+---
+
+# 8. UI/UX Change History
+
+Frontend Design পরিবর্তন হলে এখানে লিখবে।
+
+| Date | Page / Component | Change Description | Status |
+|---|---|---|---|
+| | Homepage | | |
+| | Navbar | | |
+| | Login Page | | |
+| | Register Page | | |
+| | Admin Dashboard | | |
+| | Doctor Dashboard | | |
+| | Patient Dashboard | | |
+| | Appointment Page | | |
+
+---
+
+# 9. Security Change History
+
+Security-related পরিবর্তন এখানে লিখবে।
+
+| Date | Security Area | Change Description | Status |
+|---|---|---|---|
+| | Authentication | | |
+| | Authorization | | |
+| | Password Hashing | | |
+| | JWT | | |
+| | API Validation | | |
+| | Rate Limiting | | |
+| | Data Protection | | |
+
+---
+
+# 10. Deployment Change History
+
+Deployment এবং Production Configuration পরিবর্তন হলে এখানে লিখবে।
+
+| Date | Environment | Change Description | Status |
+|---|---|---|---|
+| | Development | | |
+| | Testing | | |
+| | Production | | |
+| | Frontend Hosting | | |
+| | Backend Hosting | | |
+| | Database Hosting | | |
+
+---
+
+# 11. Daily Change Log
+
+প্রতিদিনের গুরুত্বপূর্ণ কাজের পরিবর্তন লিখবে।
+
+### Date:
+
+### Version:
+
+### Changes Made
+
+- 
+
+### New Features
+
+- 
+
+### Bug Fixes
+
+- 
+
+### Database Updates
+
+- 
+
+### Documentation Updates
+
+- 
+
+### Developer Notes
+
+- 
+
+---
+
+# 12. Release History
+
+Project-এর প্রতিটি Release-এর তথ্য এখানে সংরক্ষণ করবে।
+
+| Version | Release Date | Major Changes | Release Status |
+|---|---|---|---|
+| 1.0.0 | | Initial Release | Planned |
+| 1.1.0 | | New Features | Planned |
+| 1.2.0 | | Improvements | Planned |
+| 2.0.0 | | Major Updates | Planned |
+
+---
+
+# 13. Change Management Rules
+
+1. প্রতিটি গুরুত্বপূর্ণ পরিবর্তনের Date লিখবে।
+2. নতুন Feature যোগ করলে Change Log Update করবে।
+3. Database Schema পরিবর্তন হলে Document Update করবে।
+4. API পরিবর্তন হলে API Documentation Update করবে।
+5. Bug Fix করার পরে Bug History Update করবে।
+6. Security-related পরিবর্তন সংরক্ষণ করবে।
+7. বড় Feature Release-এর সময় Version Update করবে।
+8. Git Commit Message পরিষ্কারভাবে লিখবে।
+9. Documentation এবং বাস্তব Code-এর মধ্যে সামঞ্জস্য রাখবে।
+
+---
+
+# 14. Version Naming Convention
+
+Semantic Versioning ব্যবহার করা হবে।
+
+Format:
+
+`MAJOR.MINOR.PATCH`
+
+উদাহরণ:
+
+| Version | Meaning |
+|---|---|
+| 1.0.0 | Initial Release |
+| 1.1.0 | New Feature Added |
+| 1.1.1 | Bug Fix |
+| 2.0.0 | Major Changes |
+
+---
+
+# 15. Final Notes
+
+এই Change Log SmartCare Project-এর Development History সংরক্ষণের জন্য ব্যবহার করা হবে।
+
+প্রতিটি গুরুত্বপূর্ণ Development, Bug Fix, Feature Update, Database Change এবং Release-এর পরে এটি Update করতে হবে।
+
+**Previous Document:** 14 – User Manual
+
+**Project:** SmartCare – Hospital Management System
+
+**Current Documentation Version:** 1.0.0

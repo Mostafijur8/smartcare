@@ -1,0 +1,607 @@
+# SmartCare Hospital Management System
+## UI/UX Requirements Document
+
+**Project Name:** SmartCare  
+**Tagline:** Smarter Care, Healthier Life.  
+**Document:** UI/UX Requirements  
+**Version:** 1.0
+
+---
+
+## 1. Introduction
+
+This document defines the user interface and user experience requirements for the SmartCare Hospital Management System.
+
+The goal is to create a modern, professional, responsive, accessible, and user-friendly hospital management platform.
+
+The interface should make it easy for patients, doctors, receptionists, pharmacists, laboratory staff, and administrators to complete their tasks.
+
+## 2. Design Goals
+
+The UI/UX design should follow these principles:
+
+- Clean and modern interface.
+- Professional hospital branding.
+- Easy navigation.
+- Responsive design for desktop, tablet, and mobile.
+- Consistent colors, typography, spacing, and components.
+- Clear feedback for user actions.
+- Accessible forms and navigation.
+- Role-based dashboard experiences.
+- Fast and intuitive interactions.
+
+## 3. Branding and Visual Identity
+
+### 3.1 Project Branding
+
+- Brand Name: SmartCare
+- Tagline: Smarter Care, Healthier Life.
+- Industry: Healthcare
+- Design Style: Modern Healthcare SaaS
+- Primary Theme: Blue
+
+### 3.2 Color Palette
+
+| Color | Suggested Value | Usage |
+|---|---|---|
+| Primary Blue | `#2563EB` | Primary buttons, links, active navigation |
+| Dark Blue | `#1E3A8A` | Headings, sidebar |
+| Light Blue | `#EFF6FF` | Backgrounds, highlights |
+| White | `#FFFFFF` | Cards and content backgrounds |
+| Light Gray | `#F8FAFC` | Page backgrounds |
+| Dark Gray | `#334155` | Main text |
+| Success Green | `#16A34A` | Successful operations |
+| Warning Orange | `#F59E0B` | Warnings and pending states |
+| Error Red | `#DC2626` | Errors and destructive actions |
+
+Colors may be adjusted while maintaining a consistent blue healthcare identity.
+
+### 3.3 Typography
+
+Recommended fonts:
+
+- Inter
+- Geist
+- Roboto
+
+Typography should be readable on both desktop and mobile devices.
+
+## 4. Layout Structure
+
+The application should contain two main layout types.
+
+### 4.1 Public Website Layout
+
+Used by visitors and patients.
+
+Main elements:
+
+- Header
+- SmartCare logo
+- Navigation menu
+- Login and Register buttons
+- Main content
+- Footer
+
+### 4.2 Dashboard Layout
+
+Used by authenticated users.
+
+Main elements:
+
+- Sidebar navigation
+- Top navigation bar
+- User profile menu
+- Notification icon
+- Main content area
+- Dashboard cards
+- Data tables and charts
+
+## 5. Public Website Pages
+
+### 5.1 Home Page
+
+The home page should introduce SmartCare Hospital.
+
+Required sections:
+
+1. Hero Section
+   - Premium hospital building background image.
+   - SmartCare Hospital branding.
+   - Tagline: Smarter Care, Healthier Life.
+   - Appointment booking button.
+   - View Doctors button.
+
+2. About SmartCare
+   - Short hospital introduction.
+   - Hospital facilities.
+   - Healthcare services.
+
+3. Departments
+   - Department cards.
+   - Department name and description.
+
+4. Doctors
+   - Doctor profile cards.
+   - Doctor name and specialization.
+   - View Profile option.
+
+5. Services
+   - Appointment management.
+   - Emergency services information.
+   - Laboratory services.
+   - Pharmacy services.
+
+6. Contact Section
+   - Hospital address.
+   - Phone number.
+   - Email address.
+   - Contact form.
+
+7. Footer
+   - Quick links.
+   - Contact information.
+   - Social media links.
+   - Copyright information.
+
+### 5.2 About Page
+
+Should contain:
+
+- Hospital introduction.
+- Mission and vision.
+- Healthcare facilities.
+- Hospital information.
+
+### 5.3 Doctors Page
+
+Should contain:
+
+- Doctor listing.
+- Doctor profile images.
+- Specialization.
+- Department.
+- Availability information.
+- Search and filtering options.
+
+### 5.4 Departments Page
+
+Should contain:
+
+- Department list.
+- Department descriptions.
+- Available doctors.
+- Department details.
+
+### 5.5 Contact Page
+
+Should contain:
+
+- Contact information.
+- Contact form.
+- Location information.
+- Google Maps integration if required.
+
+## 6. Authentication Pages
+
+### 6.1 Login Page
+
+Required fields:
+
+- Email or phone number.
+- Password.
+- Remember me option, if supported.
+- Login button.
+- Forgot password link.
+- Register link.
+
+### 6.2 Registration Page
+
+Required fields:
+
+- Full name.
+- Email.
+- Phone number.
+- Password.
+- Confirm password.
+- Terms and conditions acceptance.
+
+Public registration should create only the permitted account role. Privileged staff roles must be assigned through an authorized administrative process.
+
+### 6.3 Forgot Password Page
+
+Required elements:
+
+- Email or phone input.
+- Submit button.
+- Success and error messages.
+
+### 6.4 Reset Password Page
+
+Required elements:
+
+- New password.
+- Confirm new password.
+- Reset password button.
+
+## 7. Dashboard Requirements
+
+Each role should have a dashboard containing only the features and information permitted for that role.
+
+### 7.1 Admin Dashboard
+
+Main sections:
+
+- Total patients.
+- Total doctors.
+- Total appointments.
+- Total revenue.
+- Appointment statistics.
+- Recent activities.
+- Patient and doctor management.
+- Department management.
+- User management.
+- Reports and analytics.
+
+### 7.2 Doctor Dashboard
+
+Main sections:
+
+- Today's appointments.
+- Upcoming appointments.
+- Patient list.
+- Patient medical history.
+- Medical records.
+- Prescription management.
+- Appointment status.
+
+### 7.3 Patient Dashboard
+
+Main sections:
+
+- Profile information.
+- Book appointment.
+- Upcoming appointments.
+- Appointment history.
+- Prescriptions.
+- Medical records.
+- Invoice and payment history.
+
+### 7.4 Receptionist Dashboard
+
+Main sections:
+
+- Patient registration.
+- Patient search.
+- Appointment booking.
+- Appointment scheduling.
+- Admission management.
+- Billing information.
+
+### 7.5 Pharmacist Dashboard
+
+Main sections:
+
+- Medicine list.
+- Medicine search.
+- Stock availability.
+- Low-stock alerts.
+- Medicine inventory.
+- Prescription-related dispensing workflow.
+
+### 7.6 Laboratory Staff Dashboard
+
+Main sections:
+
+- Lab test requests.
+- Pending tests.
+- Test status.
+- Result entry.
+- Completed test reports.
+
+## 8. Navigation Requirements
+
+### 8.1 Sidebar Navigation
+
+The dashboard sidebar should support:
+
+- Role-based menu items.
+- Active menu highlighting.
+- Icons with readable labels.
+- Collapsible navigation.
+- Mobile drawer navigation.
+
+Example Admin Sidebar:
+
+```text
+SmartCare
+│
+├── Dashboard
+├── Users
+├── Patients
+├── Doctors
+├── Departments
+├── Appointments
+├── Admissions
+├── Billing
+├── Pharmacy
+├── Laboratory
+├── Reports
+└── Settings
+```
+
+The sidebar must show only the menu items allowed for the logged-in user's role.
+
+### 8.2 Top Navigation Bar
+
+Required elements:
+
+- Sidebar toggle.
+- Page title or breadcrumb.
+- Notification icon.
+- User profile.
+- Logout option.
+
+## 9. Reusable UI Components
+
+The application should use reusable components to maintain consistency.
+
+Recommended components:
+
+| Component | Purpose |
+|---|---|
+| Button | User actions |
+| Input | Text input |
+| Select | Dropdown selection |
+| Textarea | Long text input |
+| Modal/Dialog | Confirmation and forms |
+| Card | Display grouped information |
+| Badge | Status indicators |
+| Table | Display records |
+| Dropdown Menu | Action menus |
+| Sidebar | Dashboard navigation |
+| Navbar | Top navigation |
+| Avatar | User profile image |
+| Pagination | Navigate data pages |
+| Skeleton | Loading placeholder |
+| Toast | Success and error feedback |
+| Tabs | Organize related content |
+| Calendar | Appointment scheduling |
+
+Use shadcn/ui components where appropriate and customize them with Tailwind CSS.
+
+## 10. Form Design Requirements
+
+All forms should follow consistent validation and interaction rules.
+
+Requirements:
+
+- Clear field labels.
+- Required field indicators.
+- Helpful placeholder text.
+- Client-side validation for immediate feedback.
+- Server-side validation for security.
+- Clear validation messages.
+- Disabled submit button during submission.
+- Success and error feedback.
+- Confirmation before destructive actions.
+
+Forms should not clear user-entered data unnecessarily when validation fails.
+
+## 11. Table Design Requirements
+
+Tables should support:
+
+- Search.
+- Sorting where appropriate.
+- Pagination.
+- Loading states.
+- Empty states.
+- Action menus.
+- Status badges.
+- Responsive layout.
+
+Sensitive patient information should only be displayed to authorized users.
+
+On small screens, tables may use horizontal scrolling or a suitable card-based layout.
+
+## 12. Responsive Design Requirements
+
+The application must support:
+
+| Device | Suggested Width |
+|---|---|
+| Mobile | 320px–767px |
+| Tablet | 768px–1023px |
+| Desktop | 1024px and above |
+
+### 12.1 Mobile
+
+- Single-column layouts where appropriate.
+- Collapsible sidebar or navigation drawer.
+- Touch-friendly buttons.
+- Responsive forms.
+- Readable text.
+- Optimized images.
+
+### 12.2 Tablet
+
+- Adaptive grid layouts.
+- Collapsible navigation.
+- Proper table handling.
+- Balanced spacing.
+
+### 12.3 Desktop
+
+- Full dashboard sidebar.
+- Multi-column layouts.
+- Data tables and charts.
+- Efficient use of available screen space.
+
+All important features should remain usable on mobile devices.
+
+## 13. Dashboard Data Visualization
+
+Charts may be used to present operational information.
+
+Recommended charts:
+
+- Appointment statistics.
+- Monthly patient registrations.
+- Revenue overview.
+- Department-wise appointments.
+- Laboratory test statistics.
+
+Recommended library: Recharts.
+
+Charts must display meaningful labels and should not expose sensitive information to unauthorized users.
+
+## 14. Loading, Empty, and Error States
+
+Every data-driven page should handle the following states.
+
+### 14.1 Loading State
+
+- Skeleton loaders.
+- Loading indicators.
+- Disabled actions while requests are processing.
+
+### 14.2 Empty State
+
+Example:
+
+"No appointments found."
+
+Provide a relevant next action where appropriate.
+
+### 14.3 Error State
+
+- Show understandable error messages.
+- Provide retry options when appropriate.
+- Avoid exposing internal server errors or sensitive technical details.
+
+### 14.4 Success State
+
+Show confirmation after successful operations, such as:
+
+- Patient created successfully.
+- Appointment booked successfully.
+- Profile updated successfully.
+- Payment completed successfully.
+
+## 15. Accessibility Requirements
+
+The interface should follow accessibility best practices.
+
+Requirements:
+
+- Semantic HTML elements.
+- Proper form labels.
+- Keyboard navigation.
+- Visible focus indicators.
+- Sufficient color contrast.
+- Alternative text for meaningful images.
+- Accessible dialogs and menus.
+- Do not use color alone to communicate status.
+
+## 16. UI Technology
+
+| Technology | Purpose |
+|---|---|
+| Next.js App Router | Frontend framework and routing |
+| TypeScript | Type safety |
+| Tailwind CSS | Styling |
+| shadcn/ui | Reusable UI components |
+| Lucide React | Icons |
+| Recharts | Data visualization |
+| React Hook Form | Form management |
+| Zod | Form validation |
+| date-fns | Date formatting and handling |
+
+Only necessary dependencies should be installed. Avoid duplicate UI libraries and unnecessary packages.
+
+## 17. Suggested Frontend Route Structure
+
+```text
+app/
+│
+├── page.tsx
+├── about/
+│   └── page.tsx
+├── doctors/
+│   └── page.tsx
+├── departments/
+│   └── page.tsx
+├── contact/
+│   └── page.tsx
+│
+├── login/
+│   └── page.tsx
+├── register/
+│   └── page.tsx
+├── forgot-password/
+│   └── page.tsx
+│
+└── dashboard/
+    ├── layout.tsx
+    ├── page.tsx
+    ├── patients/
+    ├── doctors/
+    ├── appointments/
+    ├── admissions/
+    ├── billing/
+    ├── pharmacy/
+    ├── laboratory/
+    ├── reports/
+    └── settings/
+```
+
+Role-specific pages and navigation must enforce authorization on the server/API, not merely hide UI elements.
+
+## 18. User Experience Rules
+
+- Keep common actions easy to find.
+- Use consistent button styles.
+- Ask for confirmation before deleting important records.
+- Display clear appointment statuses.
+- Prevent accidental duplicate form submissions.
+- Use readable date and time formats.
+- Keep navigation consistent across dashboard pages.
+- Avoid unnecessary animations.
+- Use subtle transitions where they improve usability.
+- Do not display more patient information than the current user needs.
+
+## 19. UI/UX Acceptance Criteria
+
+The UI/UX implementation will be considered acceptable when:
+
+- All required pages are available.
+- Public and dashboard layouts are consistent.
+- Role-based navigation works correctly.
+- Forms provide clear validation feedback.
+- Tables support appropriate search and pagination.
+- Loading, empty, success, and error states are handled.
+- The interface works on mobile, tablet, and desktop.
+- Important actions are easy to understand.
+- Accessibility basics are implemented.
+- Unauthorized users cannot access protected data through frontend or API requests.
+
+## 20. Future UI Enhancements
+
+Possible future improvements:
+
+- Dark mode.
+- Multi-language support.
+- Bangla language interface.
+- Progressive Web App (PWA).
+- Advanced analytics dashboards.
+- Real-time notifications.
+- Appointment calendar view.
+- Improved patient portal.
+- Online appointment reminders.
+
+---
+
+**Document Status:** Proposed UI/UX Requirements  
+**Project:** SmartCare Hospital Management System  
+**Version:** 1.0

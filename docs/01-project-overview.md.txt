@@ -1,0 +1,384 @@
+# SmartCare — Smart Healthcare Management System
+
+**Project Name:** SmartCare
+**Project Type:** Hospital Management System
+**Tagline:** Smarter Care, Healthier Life.
+**Document Version:** 1.0
+**Status:** Planned
+**Last Updated:** December 1, 2026
+
+---
+
+# 1. Project Overview
+
+## 1.1 Introduction
+
+SmartCare is a web-based Hospital Management System designed to digitize and simplify hospital operations through a centralized platform.
+
+The system provides a comprehensive solution for managing patients, doctors, appointments, medical records, prescriptions, admissions, billing, pharmacy, laboratory services, and administrative activities.
+
+SmartCare aims to improve hospital operational efficiency, reduce manual paperwork, organize healthcare information, and provide a better experience for patients and hospital staff.
+
+## 1.2 Problem Statement
+
+Traditional hospital management often involves manual paperwork, disconnected information systems, and time-consuming administrative processes.
+
+Common problems include:
+
+- Difficulty managing patient information.
+- Manual appointment scheduling.
+- Delays in accessing medical records.
+- Complicated billing and payment management.
+- Difficulty tracking medicine inventory.
+- Manual laboratory report management.
+- Lack of centralized hospital information.
+- Limited visibility into hospital operations.
+
+SmartCare aims to solve these problems through a centralized digital management platform.
+
+## 1.3 Project Objectives
+
+The main objectives are:
+
+1. Digitize hospital management operations.
+2. Centralize patient and doctor information.
+3. Simplify appointment scheduling.
+4. Maintain organized medical records.
+5. Manage prescriptions and treatment information.
+6. Improve billing and payment management.
+7. Manage pharmacy inventory.
+8. Organize laboratory tests and reports.
+9. Provide role-based dashboards.
+10. Improve hospital administration and reporting.
+
+# 2. Project Scope
+
+SmartCare will provide the following major modules.
+
+## 2.1 Public Website
+
+- Hospital homepage.
+- Hospital information.
+- Available departments.
+- Doctor directory.
+- Doctor profile pages.
+- Services information.
+- Contact page.
+- Login and registration.
+
+## 2.2 Authentication and User Management
+
+- User registration.
+- User login and logout.
+- JWT-based authentication.
+- Password hashing.
+- Role-based access control.
+- User profile management.
+- Account authorization.
+
+## 2.3 Patient Management
+
+- Patient registration.
+- Patient profile.
+- Personal information management.
+- Medical history.
+- Appointment history.
+- Prescription history.
+- Billing history.
+- Authorized medical record access.
+
+## 2.4 Doctor Management
+
+- Doctor profile management.
+- Department assignment.
+- Specialization information.
+- Availability and schedule management.
+- Appointment management.
+- Patient medical history access according to permissions.
+- Prescription creation.
+- Treatment information management.
+
+## 2.5 Appointment Management
+
+- Doctor selection.
+- Department selection.
+- Appointment scheduling.
+- Appointment status management.
+- Appointment history.
+- Appointment cancellation according to hospital policy.
+
+## 2.6 Medical Records and Prescription Management
+
+- Patient medical records.
+- Diagnosis information.
+- Prescription creation.
+- Medication instructions.
+- Treatment history.
+- Doctor notes.
+- Medical record access control.
+
+## 2.7 Admission and Discharge Management
+
+- Patient admission.
+- Admission information.
+- Bed and room assignment.
+- Admission status tracking.
+- Discharge information.
+- Discharge summary.
+
+## 2.8 Billing and Payment Management
+
+- Patient billing.
+- Appointment-related charges.
+- Hospital service charges.
+- Invoice generation.
+- Payment status tracking.
+- Payment history.
+- Payment gateway integration where configured.
+
+## 2.9 Pharmacy Management
+
+- Medicine information management.
+- Medicine categories.
+- Medicine inventory.
+- Stock tracking.
+- Medicine sales records.
+- Prescription-based medicine dispensing.
+- Low-stock monitoring.
+
+## 2.10 Laboratory Management
+
+- Laboratory test management.
+- Test request handling.
+- Patient test records.
+- Test status tracking.
+- Laboratory result entry.
+- Report generation.
+- Authorized report access.
+
+## 2.11 Reports and Notifications
+
+- Appointment reports.
+- Patient reports.
+- Revenue reports.
+- Pharmacy inventory reports.
+- Laboratory reports.
+- System notifications.
+- Appointment-related notifications.
+- Payment-related notifications.
+
+## 2.12 Admin Dashboard
+
+- Hospital overview.
+- User management.
+- Doctor management.
+- Patient management.
+- Department management.
+- Appointment monitoring.
+- Billing overview.
+- Pharmacy monitoring.
+- Laboratory monitoring.
+- Reports and analytics.
+- System configuration.
+
+# 3. User Roles
+
+SmartCare will support the following roles:
+
+| Role | Responsibilities |
+|---|---|
+| Admin | Overall hospital system management |
+| Doctor | Patient consultation, diagnosis and prescriptions |
+| Patient | Appointments, profile, records and bills |
+| Receptionist | Patient registration and appointment management |
+| Pharmacist | Medicine inventory and dispensing |
+| Laboratory Staff | Test requests, results and reports |
+
+Each role will have access only to the features and information permitted by its assigned permissions.
+
+# 4. Technology Stack
+
+## 4.1 Frontend
+
+| Technology | Purpose |
+|---|---|
+| Next.js | Frontend framework and routing |
+| TypeScript | Type-safe development |
+| Tailwind CSS | Responsive styling |
+| shadcn/ui | Reusable UI components |
+
+## 4.2 Backend
+
+| Technology | Purpose |
+|---|---|
+| Node.js | JavaScript runtime |
+| Express.js | Backend framework |
+| TypeScript | Type-safe backend development |
+| REST API | Client-server communication |
+| JWT | Authentication |
+| bcrypt | Password hashing |
+
+## 4.3 Database
+
+| Technology | Purpose |
+|---|---|
+| MongoDB | Database |
+| Mongoose | Database modeling and validation |
+
+## 4.4 Additional Services
+
+| Service | Purpose |
+|---|---|
+| Cloudinary | Image and file storage |
+| Stripe | Payment integration, if enabled |
+| Nodemailer | Email notifications |
+| Recharts | Dashboard charts |
+| Git & GitHub | Version control |
+| Vercel | Frontend deployment |
+| Render | Proposed backend deployment |
+
+# 5. High-Level System Workflow
+
+1. A user visits the SmartCare website.
+2. The user registers or logs in.
+3. The system identifies the user's role.
+4. The user accesses the corresponding dashboard.
+5. Patients can search for doctors and request appointments.
+6. Doctors manage appointments and patient treatment information.
+7. Receptionists manage patient registration and appointment operations.
+8. Pharmacists manage medicine inventory and dispensing.
+9. Laboratory staff manage test requests and reports.
+10. Admin manages hospital operations and monitors system activities.
+
+# 6. High-Level Architecture
+
+SmartCare will follow a client-server architecture.
+
+**Frontend:** Next.js application.
+
+**Backend:** Express.js REST API.
+
+**Database:** MongoDB with Mongoose.
+
+**Authentication:** JWT-based authentication and role-based authorization.
+
+**External Services:** Cloudinary, payment services, and email services where configured.
+
+The frontend communicates with the backend through REST APIs. The backend validates requests, applies business logic, communicates with MongoDB, and returns appropriate responses.
+
+# 7. Security Requirements
+
+The system must follow healthcare data security principles.
+
+- Secure authentication.
+- Password hashing.
+- Role-based access control.
+- Protected API endpoints.
+- Input validation.
+- Secure file uploads.
+- Environment-based secret management.
+- Restricted access to patient medical records.
+- Secure payment verification.
+- Audit logging for important operations.
+
+Patient medical information must not be publicly accessible.
+
+# 8. Non-Functional Requirements
+
+## 8.1 Performance
+
+- Responsive page loading.
+- Efficient database queries.
+- Optimized images and assets.
+
+## 8.2 Reliability
+
+- Consistent data handling.
+- Proper error handling.
+- Safe handling of failed requests.
+
+## 8.3 Usability
+
+- Simple and user-friendly interface.
+- Role-specific dashboards.
+- Clear navigation.
+
+## 8.4 Scalability
+
+- Modular backend architecture.
+- Reusable frontend components.
+- Database indexing where appropriate.
+
+## 8.5 Compatibility
+
+- Desktop browser support.
+- Tablet support.
+- Mobile-responsive design.
+
+# 9. Project Constraints
+
+- The system requires an active internet connection.
+- Access to features depends on user roles.
+- Payment gateway functionality requires provider credentials and approval.
+- Email functionality requires a configured email service.
+- Medical data must be protected through appropriate access controls.
+- Production use requires proper operational, privacy, and security review.
+
+# 10. Assumptions
+
+- The hospital will provide accurate doctor, department, service, and pricing information.
+- Admin users will manage authorized hospital configuration.
+- Doctors and staff will use their assigned accounts.
+- Patients will provide accurate registration information.
+- External services will be configured before their related features are enabled.
+
+# 11. Project Risks
+
+| Risk | Mitigation |
+|---|---|
+| Unauthorized medical data access | RBAC and access validation |
+| Duplicate appointments | Availability validation and concurrency controls |
+| Incorrect billing | Server-side price calculation |
+| Payment failure | Payment status tracking and reconciliation |
+| Medicine stock inconsistency | Inventory validation |
+| Data loss | Database backup and recovery |
+| Server downtime | Monitoring and recovery procedures |
+
+# 12. Success Criteria
+
+SmartCare will be considered successful when:
+
+- Users can securely register and log in.
+- Each role can access its authorized dashboard.
+- Patients can manage appointment requests.
+- Doctors can manage consultations and prescriptions.
+- Receptionists can manage patient and appointment operations.
+- Pharmacists can manage medicine inventory.
+- Laboratory staff can manage tests and reports.
+- Billing and payment records are handled correctly.
+- Admin can monitor hospital activities.
+- The application works across desktop and mobile devices.
+
+# 13. Future Enhancements
+
+Possible future improvements include:
+
+- Online doctor consultation.
+- Video consultation.
+- Advanced analytics.
+- SMS notifications.
+- Automated appointment reminders.
+- Electronic health record enhancements.
+- Multi-branch hospital support.
+- Advanced reporting.
+- Mobile application.
+
+# 14. Conclusion
+
+SmartCare aims to provide a centralized and user-friendly Hospital Management System that improves the management of hospital operations and healthcare information.
+
+By combining modern web technologies with role-based access and modular system design, SmartCare will provide a foundation for efficient digital hospital management.
+
+---
+
+**End of Document**
